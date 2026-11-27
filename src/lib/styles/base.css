@@ -1,0 +1,128 @@
+/* Reset */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+body,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+p,
+ul,
+ol,
+li,
+figure,
+blockquote,
+dl,
+dd {
+	margin: 0;
+}
+
+ul,
+ol {
+	padding: 0;
+}
+
+img,
+picture,
+svg,
+video {
+	display: block;
+	max-width: 100%;
+	height: auto;
+}
+
+input,
+button,
+textarea,
+select {
+	font: inherit;
+	color: inherit;
+}
+
+/* Body */
+
+body {
+	min-height: 100vh;
+	font-family: var(--font-sans);
+	font-size: var(--font-size-default);
+	line-height: var(--line-height-default);
+	color: var(--color-text);
+	background: var(--color-bg);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+	text-size-adjust: none;
+}
+
+/* Headings */
+
+h1,
+h2,
+h3 {
+	font-weight: 500;
+	text-wrap: balance;
+}
+
+h1 {
+	font-size: var(--font-size-h1);
+	line-height: var(--line-height-h1);
+	letter-spacing: var(--letter-spacing-h1);
+}
+
+h2 {
+	font-size: var(--font-size-h2);
+	line-height: var(--line-height-h2);
+	letter-spacing: var(--letter-spacing-h2);
+}
+
+h3 {
+	font-size: var(--font-size-h3);
+	line-height: var(--line-height-h3);
+	letter-spacing: var(--letter-spacing-h3);
+}
+
+/* Links. Zero specificity, so any class (button, skip link, card) wins. */
+
+:where(a) {
+	color: var(--color-accent);
+	text-decoration-line: underline;
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+	transition: color var(--transition);
+}
+
+:where(a:hover) {
+	color: var(--color-accent-hover);
+	text-decoration-thickness: 2px;
+}
+
+/* Focus: one ring everywhere */
+
+:focus-visible {
+	outline: 2px solid var(--color-accent);
+	outline-offset: 3px;
+}
+
+/* Motion */
+
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		transition: none !important;
+		animation: none !important;
+	}
+}

@@ -1,0 +1,43 @@
+/* Hidden visually, still read by screen readers. Not in :where() so it always wins. */
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+	white-space: nowrap;
+}
+
+/* Off-screen until it receives focus, then shown at the top left. */
+.skip-link {
+	position: absolute;
+	inset-block-start: var(--space-100);
+	inset-inline-start: var(--space-100);
+	z-index: 100;
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding-inline: var(--space-250);
+	border-radius: var(--radius-6);
+	background: var(--color-accent);
+	color: var(--color-on-accent);
+	font-family: var(--font-mono);
+	font-size: var(--font-size-button);
+	font-weight: 700;
+	line-height: var(--line-height-button);
+	text-decoration: none;
+}
+
+.skip-link:not(:focus) {
+	clip-path: inset(50%);
+	width: 1px;
+	height: 1px;
+	min-height: 0;
+	padding: 0;
+	overflow: hidden;
+	white-space: nowrap;
+}
+
+.mono {
+	font-family: var(--font-mono);
+}

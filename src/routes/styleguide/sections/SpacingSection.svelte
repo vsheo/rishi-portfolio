@@ -1,0 +1,35 @@
+<script>
+	import List from '../List.svelte';
+	import TokenRow from '../TokenRow.svelte';
+
+	/** @type {{ data: import('../resolve.js').StyleguideData }} */
+	let { data } = $props();
+
+	const base = $derived(data.groups.spacing.tokens.filter((t) => !t.name.startsWith('--space-')));
+	const scale = $derived(data.groups.spacing.tokens.filter((t) => t.name.startsWith('--space-')));
+</script>
+
+{#snippet rows(/** @type {import('../parse-css.js').Token[]} */ tokens)}
+	{#each tokens as token (token.name)}
+		<TokenRow name={token.name} details={[token.value, data.resolved.px[token.name] ?? '…']}>
+			<span class="bar" style:--_size="var({token.name})"></span>
+		</TokenRow>
+	{/each}
+{/snippet}
+
+<h3>base unit</h3>
+<List label="Base unit">{@render rows(base)}</List>
+
+<h3>scale</h3>
+<List label="Spacing scale">{@render rows(scale)}</List>
+
+<style>
+	.bar {
+		display: block;
+		width: var(--_size);
+		max-width: 100%;
+		height: var(--space-200);
+		border-radius: var(--radius-4);
+		background: var(--color-accent);
+	}
+</style>
