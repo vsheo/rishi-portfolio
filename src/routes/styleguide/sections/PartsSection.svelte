@@ -1,8 +1,11 @@
 <!-- Shared parts from src/lib/components/parts/, one demo per variant. -->
 <script lang="ts">
+	import Button from '#lib/components/parts/Button.svelte';
+	import Icon from '#lib/components/parts/Icon.svelte';
 	import SectionTitle from '#lib/components/parts/SectionTitle.svelte';
 	import ThemeToggle from '#lib/components/parts/ThemeToggle.svelte';
 	import Header from '#lib/components/sections/Header.svelte';
+	import { icons, type IconName } from '#lib';
 	import type { StyleguideData } from '../resolve';
 
 	/** Same props as the other sections; parts need no data. */
@@ -11,6 +14,10 @@
 	}
 
 	let { data: _data }: Props = $props();
+
+	const iconNames = Object.keys(icons) as IconName[];
+
+	let expanded = $state(false);
 </script>
 
 <h3>section title</h3>
@@ -43,6 +50,59 @@
 </div>
 <p class="note">knobs overridden: --_label-color muted, --_meta-gap space-100</p>
 
+<h3>button</h3>
+
+<div class="row">
+	<Button href="#projects" label="View projects" />
+	<Button href="https://example.com/blog" variant="hollow" label="Read the blog" />
+</div>
+<p class="note">solid + anchor → ↓ · hollow → no arrow</p>
+
+<div class="row">
+	<Button
+		href="https://example.com"
+		label="Live site"
+		hiddenText="Profile card v3.0"
+		size="compact"
+	/>
+	<Button
+		href="https://github.com/example/profile-card"
+		variant="hollow"
+		iconStart="brand-github"
+		label="GitHub repo"
+		size="compact"
+	/>
+</div>
+<p class="note">compact · solid + external → ↗ · read as "Live site: Profile card v3.0"</p>
+
+<div class="row">
+	<Button
+		variant="hollow"
+		label={expanded ? 'Show fewer' : 'Show all 11 projects'}
+		aria-expanded={expanded}
+		onclick={() => (expanded = !expanded)}
+	/>
+</div>
+<p class="note">button element, aria-expanded="{expanded}"</p>
+
+<div class="row">
+	<Button href="#projects" label="No arrow" iconEnd={false} />
+	<Button href="#projects" variant="hollow" label="Forced arrow" iconEnd="arrow-right" />
+</div>
+<p class="note">overrides: iconEnd={'{'}false{'}'} · iconEnd="arrow-right"</p>
+
+<h3>icons</h3>
+
+<ul class="icons">
+	{#each iconNames as name (name)}
+		<li>
+			<Icon {name} size="1.5rem" />
+			<span class="note">{name}</span>
+		</li>
+	{/each}
+</ul>
+<p class="note">registry in src/lib/icons.ts; new icons show up here by themselves</p>
+
 <h3>theme toggle</h3>
 
 <ThemeToggle />
@@ -62,6 +122,27 @@
 	.knobs {
 		--_label-color: var(--color-muted);
 		--_meta-gap: var(--space-100);
+	}
+
+	.row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: var(--space-150);
+	}
+
+	.icons {
+		display: flex;
+		flex-wrap: wrap;
+		gap: var(--space-300);
+		list-style: none;
+	}
+
+	.icons li {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: var(--space-100);
 	}
 
 	.demo-frame {
