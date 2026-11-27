@@ -1,4 +1,9 @@
-<!-- Temporary placeholder; will be replaced by the section components. -->
+<script lang="ts">
+	import { Header } from '#lib';
+</script>
+
+<Header />
+
 <main id="main">
-	<h1>Portfolio</h1>
+	<!-- Temporary placeholder; will be replaced by the section components. -->
 </main>
