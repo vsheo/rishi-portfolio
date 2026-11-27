@@ -51,7 +51,7 @@
 		border-radius: var(--radius-6);
 		background: var(--color-card);
 		font-family: var(--font-mono);
-		font-size: var(--font-size-button);
+		font-size: var(--font-size-small);
 		line-height: var(--line-height-button);
 		cursor: pointer;
 	}

@@ -34,7 +34,7 @@
 		border: 1px solid var(--color-border);
 		border-radius: var(--radius-6);
 		background: var(--_background);
-		font-size: var(--font-size-label);
+		font-size: var(--font-size-small);
 		transform: translateY(var(--_shift));
 		transition:
 			background-color var(--transition),

@@ -58,7 +58,7 @@
 	}
 
 	.caption {
-		font-size: var(--font-size-tag);
+		font-size: var(--font-size-small);
 		line-height: var(--line-height-tag);
 	}
 </style>

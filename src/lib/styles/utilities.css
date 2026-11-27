@@ -22,7 +22,7 @@
 	background: var(--color-accent);
 	color: var(--color-on-accent);
 	font-family: var(--font-mono);
-	font-size: var(--font-size-button);
+	font-size: var(--font-size-small);
 	font-weight: 700;
 	line-height: var(--line-height-button);
 	text-decoration: none;

@@ -39,7 +39,7 @@
 		flex-direction: column;
 		gap: var(--space-025);
 		min-width: 0;
-		font-size: var(--font-size-tag);
+		font-size: var(--font-size-small);
 		line-height: var(--line-height-tag);
 		overflow-wrap: anywhere;
 	}

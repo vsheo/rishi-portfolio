@@ -18,6 +18,7 @@
 	import LanguageSection from './sections/LanguageSection.svelte';
 	import MotionSection from './sections/MotionSection.svelte';
 	import OtherSection from './sections/OtherSection.svelte';
+	import PartsSection from './sections/PartsSection.svelte';
 	import PaletteSection from './sections/PaletteSection.svelte';
 	import RadiusSection from './sections/RadiusSection.svelte';
 	import RolesSection from './sections/RolesSection.svelte';
@@ -42,6 +43,7 @@
 			{ id: 'motion', title: 'Motion', component: MotionSection },
 			{ id: 'base-styles', title: 'Base styles', component: BaseSection },
 			{ id: 'utilities', title: 'Utilities', component: UtilitiesSection },
+			{ id: 'parts', title: 'Parts', component: PartsSection },
 			...(groups.other.tokens.length
 				? [{ id: 'other', title: 'Other', component: OtherSection }]
 				: [])

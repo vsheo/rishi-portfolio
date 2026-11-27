@@ -17,7 +17,7 @@
 		border-radius: var(--radius-4);
 		background: var(--color-accent-subtle);
 		color: var(--color-text);
-		font-size: var(--font-size-tag);
+		font-size: var(--font-size-small);
 		line-height: var(--line-height-tag);
 	}
 </style>

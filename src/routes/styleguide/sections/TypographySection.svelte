@@ -10,7 +10,7 @@
 	let { data }: Props = $props();
 
 	/** Levels set in Space Mono (design spec, Typography); the rest use Space Grotesk. */
-	const monoLevels = ['role', 'button', 'label', 'tag', 'percent', 'email'];
+	const monoLevels = ['percent', 'email'];
 
 	/** Levels with weight 500 (design spec, Typography). */
 	const mediumLevels = ['h1', 'h2', 'h3', 'blog-title'];

@@ -93,11 +93,7 @@
 	--font-size-lead: clamp(1.125rem, 1.04rem + 0.34vw, 1.3125rem);
 	--font-size-large: 1.125rem; /* small heading "Archive", archive title */
 	--font-size-default: 1.0625rem;
-	--font-size-small: 1rem; /* descriptions, social name, legend name */
-	--font-size-role: clamp(0.875rem, 0.82rem + 0.22vw, 1rem);
-	--font-size-button: 0.875rem;
-	--font-size-label: 0.8125rem; /* section label, nav, button in a card, date */
-	--font-size-tag: 0.75rem; /* tag, badge, handle */
+	--font-size-small: 1rem; /* smallest size on the site: descriptions, labels, tags, buttons */
 	--font-size-percent: clamp(1.5rem, 1.28rem + 0.9vw, 2rem);
 	--font-size-email: clamp(1.125rem, 0.85rem + 1.12vw, 1.75rem);
 

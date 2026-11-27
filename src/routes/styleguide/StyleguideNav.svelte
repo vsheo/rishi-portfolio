@@ -57,7 +57,7 @@
 		padding-inline: var(--space-100);
 		color: var(--_color);
 		font-family: var(--font-mono);
-		font-size: var(--font-size-label);
+		font-size: var(--font-size-small);
 		line-height: var(--line-height-button);
 		text-decoration-line: none;
 	}
