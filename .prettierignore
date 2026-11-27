@@ -1,28 +1,9 @@
-# Build output
-.build
-.svelte-kit
-dist
-build
-
-# Node dependencies
-node_modules
-
-# Environment files
-.env
-.env.*
-
-# Logs
-*.log
-
-# Package manager files
+# Package Managers
 package-lock.json
 pnpm-lock.yaml
 yarn.lock
+bun.lock
+bun.lockb
 
 # Miscellaneous
-README.md
-.DS_Store
-
-# IDE/editor folders
-.vscode
-.idea
+/static/
