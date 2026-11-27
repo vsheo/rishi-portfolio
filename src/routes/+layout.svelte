@@ -1,9 +1,13 @@
-<script>
+<script lang="ts">
 	import '#lib/styles/index.css';
+	import type { Snippet } from 'svelte';
 	import favicon from '#lib/assets/favicon.svg';
 
-	/** @type {{children: import('svelte').Snippet}} */
-	let { children } = $props();
+	interface Props {
+		children: Snippet;
+	}
+
+	let { children }: Props = $props();
 </script>
 
 <svelte:head>

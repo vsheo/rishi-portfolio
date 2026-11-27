@@ -1,6 +1,11 @@
-<script>
-	/** @type {{ color: string, name: string, detail?: string }} */
-	let { color, name, detail = '' } = $props();
+<script lang="ts">
+	interface Props {
+		color: string;
+		name: string;
+		detail?: string;
+	}
+
+	let { color, name, detail = '' }: Props = $props();
 </script>
 
 <li class="swatch" style:--_swatch={color}>

@@ -1,18 +1,20 @@
-/**
- * @typedef {import('./parse-css.js').TokenGroup} TokenGroup
- * @typedef {import('./parse-css.js').FontFace} FontFace
- *
- * @typedef {object} Resolved
- * @property {Record<string, string>} values  computed value of every token, by name
- * @property {Record<string, string>} palette palette token a color resolves to, by name
- * @property {Record<string, string>} px      measured px value of sizes, by name
- *
- * @typedef {object} StyleguideData
- * @property {Record<string, TokenGroup>} groups
- * @property {FontFace[]} fonts
- * @property {string[]} utilities
- * @property {Resolved} resolved
- */
+import type { FontFace, TokenGroup } from './parse-css';
+
+export interface Resolved {
+	/** Computed value of every token, by name. */
+	values: Record<string, string>;
+	/** Palette token a color resolves to, by name. */
+	palette: Record<string, string>;
+	/** Measured px value of sizes, by name. */
+	px: Record<string, string>;
+}
+
+export interface StyleguideData {
+	groups: Record<string, TokenGroup>;
+	fonts: FontFace[];
+	utilities: string[];
+	resolved: Resolved;
+}
 
 /** Groups whose tokens are measured as a width. */
 const widthGroups = ['spacing', 'radius'];
@@ -23,8 +25,7 @@ const fontSizeGroups = ['font-sizes'];
 /** Groups whose colors are mapped back to a palette token. */
 const colorGroups = ['roles', 'lang'];
 
-/** @param {string} value */
-function toPx(value) {
+function toPx(value: string): string {
 	const number = parseFloat(value);
 	return Number.isNaN(number) ? value : `${Number(number.toFixed(2))}px`;
 }
@@ -32,37 +33,29 @@ function toPx(value) {
 /**
  * Reads the current value of every token from the root element, and measures sizes on a probe
  * element (custom properties themselves compute to their declared text, not to px).
- * @param {Record<string, TokenGroup>} groups
- * @param {HTMLElement} root
- * @param {HTMLElement} probe
- * @returns {Resolved}
  */
-export function resolveTokens(groups, root, probe) {
+export function resolveTokens(
+	groups: Record<string, TokenGroup>,
+	root: HTMLElement,
+	probe: HTMLElement
+): Resolved {
 	const style = getComputedStyle(root);
 	const all = Object.values(groups).flatMap((group) => group.tokens);
 
-	/** @type {Record<string, string>} */
-	const values = {};
+	const values: Record<string, string> = {};
 	for (const { name } of all) values[name] = style.getPropertyValue(name).trim().toLowerCase();
 
-	/** @type {Record<string, string>} */
-	const byValue = {};
+	const byValue: Record<string, string> = {};
 	for (const { name } of groups.palette.tokens) byValue[values[name]] ??= name;
 
-	/** @type {Record<string, string>} */
-	const palette = {};
+	const palette: Record<string, string> = {};
 	for (const id of colorGroups) {
 		for (const { name } of groups[id].tokens) palette[name] = byValue[values[name]] ?? '?';
 	}
 
-	/** @type {Record<string, string>} */
-	const px = {};
+	const px: Record<string, string> = {};
 	const probeStyle = getComputedStyle(probe);
-	/**
-	 * @param {string[]} ids
-	 * @param {'width' | 'font-size'} property
-	 */
-	const measure = (ids, property) => {
+	const measure = (ids: string[], property: 'width' | 'font-size') => {
 		for (const id of ids) {
 			for (const { name } of groups[id].tokens) {
 				probe.style.setProperty(property, `var(${name})`);

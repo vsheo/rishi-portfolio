@@ -3,12 +3,14 @@
 	Tokens, @font-face rules and utility classes are read from the CSS files themselves; base
 	styles are shown by hand in BaseSection.svelte.
 -->
-<script>
+<script lang="ts">
 	import fontsCss from '#lib/styles/fonts.css?raw';
 	import tokensCss from '#lib/styles/tokens.css?raw';
 	import utilitiesCss from '#lib/styles/utilities.css?raw';
-	import { parseClassNames, parseFontFaces, parseTokens } from './parse-css.js';
-	import { resolveTokens } from './resolve.js';
+	import type { Component } from 'svelte';
+	import { parseClassNames, parseFontFaces, parseTokens } from './parse-css';
+	import { resolveTokens } from './resolve';
+	import type { Resolved, StyleguideData } from './resolve';
 	import Section from './Section.svelte';
 	import StyleguideNav from './StyleguideNav.svelte';
 	import BaseSection from './sections/BaseSection.svelte';
@@ -27,35 +29,31 @@
 	const fonts = parseFontFaces(fontsCss);
 	const utilities = parseClassNames(utilitiesCss);
 
-	/**
-	 * One entry per section; the nav is built from the same list.
-	 * @type {{ id: string, title: string, component: import('svelte').Component<{ data: import('./resolve.js').StyleguideData }> }[]}
-	 */
-	const sections = [
-		{ id: 'fonts', title: 'Fonts', component: FontsSection },
-		{ id: 'palette', title: 'Palette', component: PaletteSection },
-		{ id: 'roles', title: 'Roles', component: RolesSection },
-		{ id: 'language-ramp', title: 'Language ramp', component: LanguageSection },
-		{ id: 'spacing', title: 'Spacing', component: SpacingSection },
-		{ id: 'radius', title: 'Radius', component: RadiusSection },
-		{ id: 'typography', title: 'Typography', component: TypographySection },
-		{ id: 'motion', title: 'Motion', component: MotionSection },
-		{ id: 'base-styles', title: 'Base styles', component: BaseSection },
-		{ id: 'utilities', title: 'Utilities', component: UtilitiesSection },
-		...(groups.other.tokens.length
-			? [{ id: 'other', title: 'Other', component: OtherSection }]
-			: [])
-	];
+	/** One entry per section; the nav is built from the same list. */
+	const sections: { id: string; title: string; component: Component<{ data: StyleguideData }> }[] =
+		[
+			{ id: 'fonts', title: 'Fonts', component: FontsSection },
+			{ id: 'palette', title: 'Palette', component: PaletteSection },
+			{ id: 'roles', title: 'Roles', component: RolesSection },
+			{ id: 'language-ramp', title: 'Language ramp', component: LanguageSection },
+			{ id: 'spacing', title: 'Spacing', component: SpacingSection },
+			{ id: 'radius', title: 'Radius', component: RadiusSection },
+			{ id: 'typography', title: 'Typography', component: TypographySection },
+			{ id: 'motion', title: 'Motion', component: MotionSection },
+			{ id: 'base-styles', title: 'Base styles', component: BaseSection },
+			{ id: 'utilities', title: 'Utilities', component: UtilitiesSection },
+			...(groups.other.tokens.length
+				? [{ id: 'other', title: 'Other', component: OtherSection }]
+				: [])
+		];
 
-	/** @type {import('./resolve.js').Resolved} */
-	let resolved = $state({ values: {}, palette: {}, px: {} });
+	let resolved = $state<Resolved>({ values: {}, palette: {}, px: {} });
 
 	const data = $derived({ groups, fonts, utilities, resolved });
 
 	let navHeight = $state(0);
 
-	/** @type {HTMLElement | undefined} */
-	let probe = $state();
+	let probe = $state<HTMLElement>();
 
 	$effect(() => {
 		if (!probe) return;

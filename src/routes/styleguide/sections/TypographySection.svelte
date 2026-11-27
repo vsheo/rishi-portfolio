@@ -1,9 +1,13 @@
-<script>
+<script lang="ts">
 	import List from '../List.svelte';
 	import TokenRow from '../TokenRow.svelte';
+	import type { StyleguideData } from '../resolve';
 
-	/** @type {{ data: import('../resolve.js').StyleguideData }} */
-	let { data } = $props();
+	interface Props {
+		data: StyleguideData;
+	}
+
+	let { data }: Props = $props();
 
 	/** Levels set in Space Mono (design spec, Typography); the rest use Space Grotesk. */
 	const monoLevels = ['role', 'button', 'label', 'tag', 'percent', 'email'];
@@ -11,12 +15,10 @@
 	/** Levels with weight 500 (design spec, Typography). */
 	const mediumLevels = ['h1', 'h2', 'h3', 'blog-title'];
 
-	/** @param {string} name */
-	const has = (name) =>
+	const has = (name: string) =>
 		Object.values(data.groups).some((g) => g.tokens.some((t) => t.name === name));
 
-	/** @param {string} name */
-	const level = (name) => name.replace(/^--[a-z]+-[a-z]+-/, '');
+	const level = (name: string) => name.replace(/^--[a-z]+-[a-z]+-/, '');
 
 	const sizes = $derived(
 		data.groups['font-sizes'].tokens.map((token) => {
@@ -29,8 +31,7 @@
 		})
 	);
 
-	/** @param {string} id */
-	const sizeFor = (id) =>
+	const sizeFor = (id: string) =>
 		has(`--font-size-${id}`) ? `var(--font-size-${id})` : 'var(--font-size-h2)';
 </script>
 

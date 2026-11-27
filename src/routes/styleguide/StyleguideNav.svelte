@@ -1,8 +1,12 @@
-<script>
+<script lang="ts">
 	import ThemeSwitcher from './ThemeSwitcher.svelte';
 
-	/** @type {{ sections: { id: string, title: string }[], height?: number }} */
-	let { sections, height = $bindable(0) } = $props();
+	interface Props {
+		sections: { id: string; title: string }[];
+		height?: number;
+	}
+
+	let { sections, height = $bindable(0) }: Props = $props();
 </script>
 
 <nav aria-label="Styleguide" bind:clientHeight={height}>

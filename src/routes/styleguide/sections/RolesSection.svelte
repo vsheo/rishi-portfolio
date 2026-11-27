@@ -1,9 +1,13 @@
-<script>
+<script lang="ts">
 	import List from '../List.svelte';
 	import Swatch from '../Swatch.svelte';
+	import type { StyleguideData } from '../resolve';
 
-	/** @type {{ data: import('../resolve.js').StyleguideData }} */
-	let { data } = $props();
+	interface Props {
+		data: StyleguideData;
+	}
+
+	let { data }: Props = $props();
 
 	const backgrounds = ['--color-bg', '--color-surface', '--color-card'];
 	const inks = ['--color-text', '--color-muted'];

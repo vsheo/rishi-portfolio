@@ -1,14 +1,18 @@
-<script>
+<script lang="ts">
 	import List from '../List.svelte';
 	import Swatch from '../Swatch.svelte';
+	import type { Token } from '../parse-css';
+	import type { StyleguideData } from '../resolve';
 
-	/** @type {{ data: import('../resolve.js').StyleguideData }} */
-	let { data } = $props();
+	interface Props {
+		data: StyleguideData;
+	}
+
+	let { data }: Props = $props();
 
 	/** Palette tokens per family: --white, --sage-*, --forest-*. */
 	const families = $derived.by(() => {
-		/** @type {Map<string, import('../parse-css.js').Token[]>} */
-		const map = new Map();
+		const map = new Map<string, Token[]>();
 		for (const token of data.groups.palette.tokens) {
 			const family = token.name.slice(2).split('-')[0];
 			map.set(family, [...(map.get(family) ?? []), token]);

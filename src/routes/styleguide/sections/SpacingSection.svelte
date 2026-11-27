@@ -1,15 +1,20 @@
-<script>
+<script lang="ts">
 	import List from '../List.svelte';
 	import TokenRow from '../TokenRow.svelte';
+	import type { Token } from '../parse-css';
+	import type { StyleguideData } from '../resolve';
 
-	/** @type {{ data: import('../resolve.js').StyleguideData }} */
-	let { data } = $props();
+	interface Props {
+		data: StyleguideData;
+	}
+
+	let { data }: Props = $props();
 
 	const base = $derived(data.groups.spacing.tokens.filter((t) => !t.name.startsWith('--space-')));
 	const scale = $derived(data.groups.spacing.tokens.filter((t) => t.name.startsWith('--space-')));
 </script>
 
-{#snippet rows(/** @type {import('../parse-css.js').Token[]} */ tokens)}
+{#snippet rows(tokens: Token[])}
 	{#each tokens as token (token.name)}
 		<TokenRow name={token.name} details={[token.value, data.resolved.px[token.name] ?? '…']}>
 			<span class="bar" style:--_size="var({token.name})"></span>

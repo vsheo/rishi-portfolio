@@ -1,8 +1,13 @@
 <!-- What base.css gives every page without a class. New base styles need a demo here by hand. -->
-<script>
+<script lang="ts">
+	import type { StyleguideData } from '../resolve';
+
 	/** Same props as the other sections; base styles need no data. */
-	/** @type {{ data: import('../resolve.js').StyleguideData }} */
-	let { data: _data } = $props();
+	interface Props {
+		data: StyleguideData;
+	}
+
+	let { data: _data }: Props = $props();
 </script>
 
 <h3>headings</h3>

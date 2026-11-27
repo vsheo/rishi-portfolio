@@ -1,6 +1,9 @@
-<script>
-	/** @type {{ text?: string }} */
-	let { text = 'not grouped yet: add a demo' } = $props();
+<script lang="ts">
+	interface Props {
+		text?: string;
+	}
+
+	let { text = 'not grouped yet: add a demo' }: Props = $props();
 </script>
 
 <p class="missing mono">{text}</p>

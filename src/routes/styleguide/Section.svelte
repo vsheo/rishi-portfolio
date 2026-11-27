@@ -1,6 +1,13 @@
-<script>
-	/** @type {{ id: string, title: string, children: import('svelte').Snippet }} */
-	let { id, title, children } = $props();
+<script lang="ts">
+	import type { Snippet } from 'svelte';
+
+	interface Props {
+		id: string;
+		title: string;
+		children: Snippet;
+	}
+
+	let { id, title, children }: Props = $props();
 </script>
 
 <section {id} aria-labelledby="{id}-title">

@@ -1,9 +1,13 @@
-<script>
+<script lang="ts">
 	import List from '../List.svelte';
 	import Swatch from '../Swatch.svelte';
+	import type { StyleguideData } from '../resolve';
 
-	/** @type {{ data: import('../resolve.js').StyleguideData }} */
-	let { data } = $props();
+	interface Props {
+		data: StyleguideData;
+	}
+
+	let { data }: Props = $props();
 
 	/** Example shares for the stacked bar, largest first. */
 	const shares = [42, 24, 16, 11, 7];

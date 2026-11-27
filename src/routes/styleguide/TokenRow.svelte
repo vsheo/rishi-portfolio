@@ -1,7 +1,14 @@
 <!-- One row: token name and details on the left, a demo on the right (below on mobile). -->
-<script>
-	/** @type {{ name: string, details?: string[], children?: import('svelte').Snippet }} */
-	let { name, details = [], children } = $props();
+<script lang="ts">
+	import type { Snippet } from 'svelte';
+
+	interface Props {
+		name: string;
+		details?: string[];
+		children?: Snippet;
+	}
+
+	let { name, details = [], children }: Props = $props();
 </script>
 
 <li class="row">

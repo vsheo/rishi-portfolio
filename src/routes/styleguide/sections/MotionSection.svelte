@@ -1,9 +1,13 @@
-<script>
+<script lang="ts">
 	import List from '../List.svelte';
 	import TokenRow from '../TokenRow.svelte';
+	import type { StyleguideData } from '../resolve';
 
-	/** @type {{ data: import('../resolve.js').StyleguideData }} */
-	let { data } = $props();
+	interface Props {
+		data: StyleguideData;
+	}
+
+	let { data }: Props = $props();
 </script>
 
 <List label="Motion">

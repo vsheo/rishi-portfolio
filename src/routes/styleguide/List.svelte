@@ -1,7 +1,14 @@
 <!-- A plain list of swatches (grid) or token rows (rows). -->
-<script>
-	/** @type {{ label: string, layout?: 'grid' | 'rows', children: import('svelte').Snippet }} */
-	let { label, layout = 'rows', children } = $props();
+<script lang="ts">
+	import type { Snippet } from 'svelte';
+
+	interface Props {
+		label: string;
+		layout?: 'grid' | 'rows';
+		children: Snippet;
+	}
+
+	let { label, layout = 'rows', children }: Props = $props();
 </script>
 
 <ul class={layout} aria-label={label}>

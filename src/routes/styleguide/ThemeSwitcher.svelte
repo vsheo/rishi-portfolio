@@ -2,12 +2,12 @@
 	Sets or removes data-theme on <html>. Not stored anywhere, and removed again when the
 	styleguide is left, so it never leaks into the real site.
 -->
-<script>
-	/** @type {('system' | 'light' | 'dark')[]} */
-	const themes = ['system', 'light', 'dark'];
+<script lang="ts">
+	type Theme = 'system' | 'light' | 'dark';
 
-	/** @type {'system' | 'light' | 'dark'} */
-	let theme = $state('system');
+	const themes: Theme[] = ['system', 'light', 'dark'];
+
+	let theme = $state<Theme>('system');
 
 	$effect(() => {
 		const root = document.documentElement;

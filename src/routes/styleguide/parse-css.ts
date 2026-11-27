@@ -3,26 +3,31 @@
  * the CSS itself. They expect one declaration per line, as Prettier writes them.
  */
 
-/**
- * @typedef {{ name: string, value: string, note: string }} Token
- * @typedef {{ id: string, title: string, tokens: Token[] }} TokenGroup
- * @typedef {{ family: string, weight: string, style: string, file: string }} FontFace
- */
+export interface Token {
+	name: string;
+	value: string;
+	note: string;
+}
 
-/**
- * @param {string} css
- * @returns {string}
- */
-function stripComments(css) {
+export interface TokenGroup {
+	id: string;
+	title: string;
+	tokens: Token[];
+}
+
+export interface FontFace {
+	family: string;
+	weight: string;
+	style: string;
+	file: string;
+}
+
+function stripComments(css: string): string {
 	return css.replace(/\/\*[\s\S]*?\*\//g, '');
 }
 
-/**
- * Returns the body of the first `:root { … }` block, without the braces.
- * @param {string} css
- * @returns {string}
- */
-export function firstRootBlock(css) {
+/** Returns the body of the first `:root { … }` block, without the braces. */
+export function firstRootBlock(css: string): string {
 	const start = css.search(/:root\s*\{/);
 	if (start === -1) return '';
 	const open = css.indexOf('{', start);
@@ -34,12 +39,8 @@ export function firstRootBlock(css) {
 	return css.slice(open + 1);
 }
 
-/**
- * Parses every `--name: value;` line, with an optional trailing comment as the note.
- * @param {string} block
- * @returns {Token[]}
- */
-export function parseCustomProperties(block) {
+/** Parses every `--name: value;` line, with an optional trailing comment as the note. */
+export function parseCustomProperties(block: string): Token[] {
 	const line = /^\s*(--[\w-]+)\s*:\s*([^;]+);[ \t]*(?:\/\*\s*(.*?)\s*\*\/)?/gm;
 	return [...block.matchAll(line)].map(([, name, value, note]) => ({
 		name,
@@ -48,8 +49,7 @@ export function parseCustomProperties(block) {
 	}));
 }
 
-/** @type {{ id: string, title: string, test: (name: string) => boolean }[]} */
-const tokenGroups = [
+const tokenGroups: { id: string; title: string; test: (name: string) => boolean }[] = [
 	{
 		id: 'palette',
 		title: 'Palette',
@@ -82,14 +82,9 @@ const tokenGroups = [
 	{ id: 'motion', title: 'Motion', test: (name) => name === '--transition' }
 ];
 
-/**
- * Sorts tokens into the known groups; anything else lands in `other`.
- * @param {Token[]} tokens
- * @returns {Record<string, TokenGroup>}
- */
-export function groupTokens(tokens) {
-	/** @type {Record<string, TokenGroup>} */
-	const groups = {};
+/** Sorts tokens into the known groups; anything else lands in `other`. */
+export function groupTokens(tokens: Token[]): Record<string, TokenGroup> {
+	const groups: Record<string, TokenGroup> = {};
 	for (const { id, title } of tokenGroups) groups[id] = { id, title, tokens: [] };
 	groups.other = { id: 'other', title: 'Other', tokens: [] };
 
@@ -100,31 +95,18 @@ export function groupTokens(tokens) {
 	return groups;
 }
 
-/**
- * Parses the tokens of the first `:root` block and groups them.
- * @param {string} css
- * @returns {Record<string, TokenGroup>}
- */
-export function parseTokens(css) {
+/** Parses the tokens of the first `:root` block and groups them. */
+export function parseTokens(css: string): Record<string, TokenGroup> {
 	return groupTokens(parseCustomProperties(firstRootBlock(css)));
 }
 
-/**
- * @param {string} body
- * @param {string} property
- * @returns {string}
- */
-function readDeclaration(body, property) {
+function readDeclaration(body: string, property: string): string {
 	const match = body.match(new RegExp(`^\\s*${property}\\s*:\\s*([^;]+);`, 'm'));
 	return match ? match[1].trim() : '';
 }
 
-/**
- * Parses each `@font-face` rule for family, weight, style and file name.
- * @param {string} css
- * @returns {FontFace[]}
- */
-export function parseFontFaces(css) {
+/** Parses each `@font-face` rule for family, weight, style and file name. */
+export function parseFontFaces(css: string): FontFace[] {
 	return [...stripComments(css).matchAll(/@font-face\s*\{([^}]*)\}/g)].map(([, body]) => {
 		const url = readDeclaration(body, 'src').match(/url\(\s*['"]?([^'")]+)/)?.[1] ?? '';
 		return {
@@ -136,12 +118,8 @@ export function parseFontFaces(css) {
 	});
 }
 
-/**
- * Lists the class names used in selectors, in order of first appearance.
- * @param {string} css
- * @returns {string[]}
- */
-export function parseClassNames(css) {
+/** Lists the class names used in selectors, in order of first appearance. */
+export function parseClassNames(css: string): string[] {
 	const selectors = [...stripComments(css).matchAll(/([^{}]+)\{/g)].map(([, selector]) => selector);
 	const names = selectors.flatMap((selector) =>
 		[...selector.matchAll(/\.(-?[a-zA-Z_][\w-]*)/g)].map(([, name]) => name)
