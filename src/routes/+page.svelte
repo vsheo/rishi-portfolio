@@ -21,9 +21,3 @@
 
 	<SectionTitle label="links" title="Find me online" id="links-title" size="h3" />
 </main>
-
-<style>
-    main {
-        /* --_label-color: red; */
-    }
-</style>

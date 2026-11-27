@@ -1,6 +1,8 @@
 <!-- Shared parts from src/lib/components/parts/, one demo per variant. -->
 <script lang="ts">
 	import SectionTitle from '#lib/components/parts/SectionTitle.svelte';
+	import ThemeToggle from '#lib/components/parts/ThemeToggle.svelte';
+	import Header from '#lib/components/sections/Header.svelte';
 	import type { StyleguideData } from '../resolve';
 
 	/** Same props as the other sections; parts need no data. */
@@ -41,10 +43,29 @@
 </div>
 <p class="note">knobs overridden: --_label-color muted, --_meta-gap space-100</p>
 
+<h3>theme toggle</h3>
+
+<ThemeToggle />
+<p class="note">
+	switches data-theme on html for this visit; icon and label follow the effective theme
+</p>
+
+<h3>header</h3>
+
+<!-- Inert and hidden, so the styleguide gets no second nav and no duplicate tab stops. -->
+<div class="demo-frame" aria-hidden="true" inert>
+	<Header />
+</div>
+<p class="note">menu button and theme button on mobile; inline nav with · from 48rem</p>
+
 <style>
 	.knobs {
 		--_label-color: var(--color-muted);
 		--_meta-gap: var(--space-100);
+	}
+
+	.demo-frame {
+		border: 1px solid var(--color-border);
 	}
 
 	.note {

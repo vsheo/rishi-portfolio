@@ -2,6 +2,7 @@
 	import '#lib/styles/index.css';
 	import type { Snippet } from 'svelte';
 	import favicon from '#lib/assets/favicon.svg';
+	import { Header } from '#lib';
 
 	interface Props {
 		children: Snippet;
@@ -27,6 +28,8 @@
 		crossorigin="anonymous"
 	/>
 </svelte:head>
+
+<Header />
 
 <a class="skip-link" href="#main">Skip to content</a>
 
