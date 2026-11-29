@@ -1,4 +1,5 @@
 // place files you want to import through the `#lib` alias in this folder.
+export { default as About } from './components/sections/About.svelte';
 export { default as Header } from './components/sections/Header.svelte';
 
 export { default as Button } from './components/parts/Button.svelte';
