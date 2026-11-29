@@ -11,8 +11,8 @@ export interface SocialLink {
 export const socialLinks: SocialLink[] = [
 	{
 		name: 'LinkedIn',
-		handle: 'in/yourname',
-		href: 'https://www.linkedin.com/in/yourname',
+		handle: 'Viresh Sheoratan',
+		href: 'https://www.linkedin.com/in/viresh-sheoratan-2a4979372/',
 		icon: 'brand-linkedin'
 	},
 	{
@@ -23,25 +23,25 @@ export const socialLinks: SocialLink[] = [
 	},
 	{
 		name: 'Bluesky',
-		handle: '@yourname.bsky.social',
-		href: 'https://bsky.app/profile/yourname.bsky.social',
+		handle: '@vsheo.bsky.social',
+		href: 'https://bsky.app/profile/vsheo.bsky.social',
 		icon: 'brand-bluesky',
 		me: true
 	},
 	{
 		name: 'CodePen',
-		handle: '@yourname',
-		href: 'https://codepen.io/yourname',
+		handle: '@vrsh',
+		href: 'https://codepen.io/vrsh',
 		icon: 'brand-codepen'
 	},
 	{
 		name: 'Mastodon',
-		handle: '@you@mastodon.social',
-		href: 'https://mastodon.social/@you',
+		handle: '@vrsh@mastodon.social',
+		href: 'https://mastodon.social/@vrsh',
 		icon: 'brand-mastodon',
 		me: true
 	}
 ];
 
 // Placeholder until the real address is known.
-export const email = 'hello@yourname.dev';
+export const email = 'vireshsheoratan@gmail.com';
