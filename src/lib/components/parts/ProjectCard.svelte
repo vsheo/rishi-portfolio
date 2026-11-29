@@ -30,15 +30,25 @@
 		{/if}
 	</div>
 	<div class="body">
-		<div class="meta-row">
-			<p class="context">{project.context}</p>
-			<p class="badge">{project.badge}</p>
-		</div>
+		{#if project.context || project.badge}
+			<div class="meta-row">
+				{#if project.context}
+					<p class="context">{project.context}</p>
+				{/if}
+				{#if project.badge}
+					<p class="badge">{project.badge}</p>
+				{/if}
+			</div>
+		{/if}
 		<h3 class="title">{project.title}</h3>
-		<p class="description">{project.description}</p>
-		<div class="tags">
-			<TagList tags={project.tags} />
-		</div>
+		{#if project.description}
+			<p class="description">{project.description}</p>
+		{/if}
+		{#if project.tags.length > 0}
+			<div class="tags">
+				<TagList tags={project.tags} />
+			</div>
+		{/if}
 		{#if project.live || project.repo}
 			<div class="actions">
 				{#if project.live}
@@ -141,15 +151,17 @@
 		color: var(--color-muted);
 	}
 
+	/* The auto margin keeps the badge on the right, also without a context. */
 	.badge {
 		flex: none;
+		margin-inline-start: auto;
 		padding: var(--space-025) var(--space-100);
 		border: 1px solid var(--color-accent);
 		border-radius: var(--radius-4);
 		color: var(--color-accent);
 	}
 
-	.title {
+	.meta-row + .title {
 		margin-block-start: var(--space-200);
 	}
 

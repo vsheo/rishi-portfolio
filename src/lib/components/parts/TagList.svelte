@@ -1,5 +1,5 @@
 <!--
-	Static tags: a labelled list, not interactive.
+	Static tags: a labelled list, not interactive. An empty list renders nothing.
 	The '#' comes from CSS with empty alt text, so screen readers read "sveltekit".
 -->
 <script lang="ts">
@@ -10,11 +10,13 @@
 	let { tags }: Props = $props();
 </script>
 
-<ul class="tags" aria-label="Tags">
-	{#each tags as tag (tag)}
-		<li>{tag}</li>
-	{/each}
-</ul>
+{#if tags.length > 0}
+	<ul class="tags" aria-label="Tags">
+		{#each tags as tag (tag)}
+			<li>{tag}</li>
+		{/each}
+	</ul>
+{/if}
 
 <style>
 	.tags {

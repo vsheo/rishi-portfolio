@@ -7,10 +7,10 @@
 
 	// The four projects shown as cards, in this order. Every other project goes to the archive.
 	const featuredIds = [
-		'profile-card',
+		'your-tribe-for-life-profile-card',
 		'i-love-web',
 		'proof-of-concept',
-		'mediahuis-sprint'
+		'your-tribe-for-life-squad-page'
 	] as const;
 
 	const featured = getProjects(featuredIds);

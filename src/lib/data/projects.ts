@@ -2,10 +2,11 @@ import data from './projects.json';
 
 /** One project as written in projects.json. */
 export interface ProjectData {
-	id: string; // unique kebab-case slug: 'profile-card'
+	id: string; // unique; the repo name for projects from GitHub: 'your-tribe-for-life-profile-card'
+	github?: string; // 'owner/name', e.g. 'vsheo/profile-card'; the sync script fills this project from that repo
 	title: string; // Profile card v3.0
-	context: string; // meta line: 'fdnd year 2', 'client · Mediahuis'
-	badge: string; // 'v3.0', or 'live' for a site without a version
+	context?: string; // meta line: 'fdnd year 2', 'client · Mediahuis'
+	badge?: string; // 'v3.0', or 'live' for a site without a version
 	description: string; // one or two sentences
 	tags: string[]; // without '#': ['sveltekit']
 	live?: string; // URL of the live site
