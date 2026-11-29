@@ -2,10 +2,12 @@
 <script lang="ts">
 	import Button from '#lib/components/parts/Button.svelte';
 	import Icon from '#lib/components/parts/Icon.svelte';
+	import ProjectCard from '#lib/components/parts/ProjectCard.svelte';
 	import SectionTitle from '#lib/components/parts/SectionTitle.svelte';
+	import TagList from '#lib/components/parts/TagList.svelte';
 	import ThemeToggle from '#lib/components/parts/ThemeToggle.svelte';
 	import Header from '#lib/components/sections/Header.svelte';
-	import { icons, type IconName } from '#lib';
+	import { icons, type IconName, type Project } from '#lib';
 	import type { StyleguideData } from '../resolve';
 
 	/** Same props as the other sections; parts need no data. */
@@ -18,6 +20,28 @@
 	const iconNames = Object.keys(icons) as IconName[];
 
 	let expanded = $state(false);
+
+	/** Demo content only; the real project data comes with the Projects section. */
+	const demoProjects: Project[] = [
+		{
+			title: 'Profile card v3.0',
+			context: 'fdnd year 2',
+			badge: 'v3.0',
+			description:
+				'This was my first project in SvelteKit. Here I learned what the different files in the routes folder do and how I can create and export components.',
+			tags: ['sveltekit'],
+			live: 'https://example.com/profile-card',
+			repo: 'https://example.com/profile-card-repo'
+		},
+		{
+			title: 'I Love Web',
+			context: 'personal · learning journal',
+			badge: 'live',
+			description: 'Where I keep track of my progress and write my blogs.',
+			tags: ['11ty'],
+			repo: 'https://example.com/i-love-web-repo'
+		}
+	];
 </script>
 
 <h3>section title</h3>
@@ -91,6 +115,23 @@
 </div>
 <p class="note">overrides: iconEnd={'{'}false{'}'} · iconEnd="arrow-right"</p>
 
+<h3>tag list</h3>
+
+<TagList tags={['sveltekit', 'javascript', 'css']} />
+<p class="note">ul aria-label="Tags"; the # comes from CSS and is not read out</p>
+
+<h3>project card</h3>
+
+<ul class="cards">
+	{#each demoProjects as project (project.title)}
+		<li><ProjectCard {project} /></li>
+	{/each}
+</ul>
+<p class="note">
+	no screenshot → placeholder · second card has repo only and a shorter text: equal height, buttons
+	on the bottom edge
+</p>
+
 <h3>icons</h3>
 
 <ul class="icons">
@@ -129,6 +170,16 @@
 		flex-wrap: wrap;
 		align-items: center;
 		gap: var(--space-150);
+	}
+
+	.cards {
+		display: grid;
+		gap: var(--space-300);
+		list-style: none;
+
+		@media (width >= 48rem) {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 
 	.icons {

@@ -5,9 +5,12 @@ export { default as Links } from './components/sections/Links.svelte';
 
 export { default as Button } from './components/parts/Button.svelte';
 export { default as Icon } from './components/parts/Icon.svelte';
+export { default as ProjectCard } from './components/parts/ProjectCard.svelte';
 export { default as SectionTitle } from './components/parts/SectionTitle.svelte';
+export { default as TagList } from './components/parts/TagList.svelte';
 export { default as ThemeToggle } from './components/parts/ThemeToggle.svelte';
 
 export { icons, type IconName } from './icons';
 export { navigation, type NavItem } from './data/navigation';
 export { socialLinks, type SocialLink } from './data/links';
+export type { Project } from './data/projects';
