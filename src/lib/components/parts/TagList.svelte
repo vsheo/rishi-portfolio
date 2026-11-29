@@ -1,18 +1,22 @@
 <!--
 	Static tags: a labelled list, not interactive. An empty list renders nothing.
+	With `limit`, only the first tags are shown; the rest are left out on purpose.
 	The '#' comes from CSS with empty alt text, so screen readers read "sveltekit".
 -->
 <script lang="ts">
 	interface Props {
 		tags: string[];
+		limit?: number; // show only the first `limit` tags; default: all
 	}
 
-	let { tags }: Props = $props();
+	let { tags, limit }: Props = $props();
+
+	const shown = $derived(tags.slice(0, limit));
 </script>
 
-{#if tags.length > 0}
+{#if shown.length > 0}
 	<ul class="tags" aria-label="Tags">
-		{#each tags as tag (tag)}
+		{#each shown as tag (tag)}
 			<li>{tag}</li>
 		{/each}
 	</ul>

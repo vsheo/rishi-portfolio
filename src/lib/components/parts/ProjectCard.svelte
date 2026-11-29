@@ -12,6 +12,8 @@
 	}
 
 	let { project }: Props = $props();
+
+	const tagLimit = 4; // tags shown on a card; the JSON keeps all
 </script>
 
 <article class="project-card">
@@ -42,7 +44,7 @@
 		{/if}
 		{#if project.tags.length > 0}
 			<div class="tags">
-				<TagList tags={project.tags} />
+				<TagList tags={project.tags} limit={tagLimit} />
 			</div>
 		{/if}
 		{#if project.live || project.github}

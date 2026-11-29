@@ -5,7 +5,7 @@
 		"title": "Remote Functions",
 		"context": "personal · demo and blog post",
 		"description": "A working example of a form-based remote function in SvelteKit for server-side filtering in components, with a blog post on the data flow and the pitfalls. A repo where I plan to try out more remote functions.",
-		"tags": ["sveltekit", "typescript", "remote-functions", "server-side-filtering"],
+		"tags": ["typescript", "remote-functions", "server-side-filtering", "sveltekit"],
 		"live": "https://sveltekit-remote-functions.netlify.app/"
 	},
 	{
@@ -15,7 +15,7 @@
 		"context": "personal · learning journal",
 		"badge": "live",
 		"description": "This is the website where I keep track of my progress during my studies at FDND and where I write my blogs.",
-		"tags": ["11ty", "css", "javascript"],
+		"tags": ["11ty", "javascript", "css"],
 		"live": "https://vsheo.github.io/i-love-web/"
 	},
 	{
@@ -25,13 +25,13 @@
 		"context": "final project FDND · team of 6",
 		"description": "A platform for Overlegplatform Associate degrees that shows the value of Associate Degree programs, with a clear structure and an English translation. In the FDND agency team I worked on a large front-end refactor, helped improve accessibility and gave the designers feedback on the design system.",
 		"tags": [
-			"fdnd",
-			"sprint-20",
-			"sveltekit",
-			"javascript",
 			"directus",
 			"headless-cms",
-			"atomic-design"
+			"atomic-design",
+			"sveltekit",
+			"javascript",
+			"fdnd",
+			"sprint-20"
 		],
 		"live": "https://adconnect.dev.fdnd.nl"
 	},
@@ -41,7 +41,7 @@
 		"title": "AD minor sprint 19",
 		"context": "minor · Associate Degree coursework",
 		"description": "My work from the Associate Degree minor in Cybersecurity, sorted by course: operational technology, networking, risk management and Road to Young Professional. For programming I built a Telegram bot in Python, structured with Atomic Design.",
-		"tags": ["fdnd", "sprint-19", "python", "cybersecurity"]
+		"tags": ["python", "cybersecurity", "fdnd", "sprint-19"]
 	},
 	{
 		"id": "designing-for-recognition",
@@ -50,18 +50,18 @@
 		"context": "client · team project · semester 3",
 		"description": "A platform for researcher Tessa Steenkamp to showcase her research, redesigned in her existing brand style with SvelteKit: papers with category filters, view transitions and progressive enhancement. I was Scrum Master of the team.",
 		"tags": [
+			"netlify",
+			"npm",
+			"sveltekit",
+			"javascript",
+			"html",
+			"css",
 			"fdnd",
 			"sprint-14",
 			"sprint-15",
 			"sprint-16",
 			"sprint-17",
-			"sprint-18",
-			"css",
-			"html",
-			"javascript",
-			"netlify",
-			"npm",
-			"sveltekit"
+			"sprint-18"
 		],
 		"live": "https://designingforrecognition.dev.fdnd.nl/"
 	},
@@ -72,7 +72,7 @@
 		"context": "team project · year 2",
 		"badge": "v3.0",
 		"description": "A site where you can browse the second-year students at FDND, filter them by their traits and preferences, and open a detail page with everything about each student. A team project to get to know SvelteKit, and the people in FDND's second year.",
-		"tags": ["fdnd", "sprint-13", "html", "css", "nunjucks"],
+		"tags": ["nunjucks", "html", "css", "fdnd", "sprint-13"],
 		"live": "https://delicate-biscotti-ffb26c.netlify.app/"
 	},
 	{
@@ -82,7 +82,7 @@
 		"context": "year 2",
 		"badge": "v3.0",
 		"description": "This was my first project in SvelteKit. Here I learned what the different files in the routes folder do and how I can create and export components.",
-		"tags": ["fdnd", "sprint-13", "css", "html", "javascript", "nodejs", "sveltekit"],
+		"tags": ["sveltekit", "nodejs", "javascript", "html", "css", "fdnd", "sprint-13"],
 		"live": "https://glittery-stroopwafel-dfbeb8.netlify.app/"
 	},
 	{
@@ -92,7 +92,7 @@
 		"context": "final project · semester 2",
 		"badge": "v1.0",
 		"description": "Onboarding assignment for the client Triple / Hypersolid: a Poké-app where you can browse and search all Pokémon, add them to your caught list with the Poké Ball, and open a detail page with each Pokémon's stats and evolutions.",
-		"tags": ["fdnd", "sprint-12", "css", "express", "html", "javascript", "liquid", "nodejs"],
+		"tags": ["express", "liquid", "nodejs", "javascript", "html", "css", "fdnd", "sprint-12"],
 		"live": "https://proof-of-concept-rn2l.onrender.com"
 	},
 	{
@@ -101,7 +101,7 @@
 		"title": "Milledoni sprint 11",
 		"context": "team project · client · Milledoni",
 		"description": "A new design for Milledoni, a gift site with filters and AI search, built as a working website. In my fourth sprint on it, after working on it individually, our team combined our ideas and learned to work with Git branches, merge conflicts, pull requests and reviews.",
-		"tags": ["fdnd", "sprint-11", "css", "express", "html", "javascript", "liquid", "nodejs"],
+		"tags": ["express", "liquid", "nodejs", "javascript", "html", "css", "fdnd", "sprint-11"],
 		"live": "https://edu.nl/kwq9f"
 	},
 	{
@@ -110,7 +110,7 @@
 		"title": "Milledoni sprint 10",
 		"context": "client · Milledoni",
 		"description": "My third sprint on the Milledoni gift site, improving the user experience of the previous version. New: faster-feeling images (AVIF, lazy loading, no layout shift), a bookmark loader, a header that hides on scroll and a horizontal \"you may also like\" row.",
-		"tags": ["fdnd", "sprint-10", "css", "express", "html", "javascript", "liquid", "nodejs"],
+		"tags": ["express", "liquid", "nodejs", "javascript", "html", "css", "fdnd", "sprint-10"],
 		"live": "https://user-experience-enhanced-website-0mef.onrender.com"
 	},
 	{
@@ -119,7 +119,7 @@
 		"title": "Progressive enhancement",
 		"context": "assignment · component study",
 		"description": "An FDND assignment to build components with progressive enhancement: each one first works everywhere with plain HTML, then CSS and JavaScript add styling and animation to make it more pleasant to use.",
-		"tags": ["fdnd", "sprint-9", "sprint-10", "sprint-11", "css", "html", "javascript"],
+		"tags": ["javascript", "html", "css", "fdnd", "sprint-9", "sprint-10", "sprint-11"],
 		"live": "https://vsheo.github.io/progressive-enhancement/"
 	},
 	{
@@ -128,7 +128,7 @@
 		"title": "Milledoni sprint 9",
 		"context": "client · Milledoni",
 		"description": "My second sprint on Milledoni: a gift site where you browse gifts, save them to bookmark lists and open a detail page. Built with Express, Liquid partials and data from Directus, with client-side fetch for bookmarking without a reload and loading, empty and success states.",
-		"tags": ["fdnd", "sprint-9", "css", "express", "html", "javascript", "liquid", "nodejs"],
+		"tags": ["express", "liquid", "nodejs", "javascript", "html", "css", "fdnd", "sprint-9"],
 		"live": "https://the-web-is-for-everyone-interactive-7ked.onrender.com/"
 	},
 	{
@@ -137,7 +137,7 @@
 		"title": "Milledoni sprint 8",
 		"context": "client · Milledoni",
 		"description": "My first sprint on Milledoni: a server-side rendered gift site with Node, Express and Liquid, where you browse gifts and open a detail page. Built from the Figma design, with Liquid partials and a grid that adds columns as space allows.",
-		"tags": ["fdnd", "sprint-8", "css", "express", "html", "javascript", "liquid", "nodejs"],
+		"tags": ["express", "liquid", "nodejs", "javascript", "html", "css", "fdnd", "sprint-8"],
 		"live": "https://server-side-rendering-server-side-website-wrba.onrender.com/"
 	},
 	{
@@ -146,7 +146,7 @@
 		"title": "Profile card v2.0",
 		"context": "assignment",
 		"description": "A redesign of my profile card that presents my semester 1 projects, with data from a REST API and CSS animations based on Disney's animation principles. My first project with Node, Express and Liquid.",
-		"tags": ["fdnd", "sprint-7", "css", "express", "html", "javascript", "liquid", "nodejs"],
+		"tags": ["express", "liquid", "nodejs", "javascript", "html", "css", "fdnd", "sprint-7"],
 		"live": "https://connect-your-tribe-profile-card-cwqk.onrender.com"
 	},
 	{
@@ -155,7 +155,7 @@
 		"title": "Squad page v2.1",
 		"context": "team project · our squad",
 		"description": "The team version of our squad page, combining the ideas from our individual versions: floating student circles with likes, eight emoji filters and a chat page that saves messages to a database. Built with Node, Express, Liquid and the Directus API.",
-		"tags": ["fdnd", "sprint-7", "css", "express", "html", "javascript", "liquid", "nodejs"],
+		"tags": ["express", "liquid", "nodejs", "javascript", "html", "css", "fdnd", "sprint-7"],
 		"live": "https://connect-your-tribe-team-squad-page-fwmf.onrender.com/"
 	},
 	{
@@ -164,7 +164,7 @@
 		"title": "Squad page v2.0",
 		"context": "solo version · our squad",
 		"description": "My own version of our squad page, built with Node, Express and Liquid: floating student circles that open into cards, detail pages and filters. Everyone in the group first made their own version; then we brought our ideas together in a team version.",
-		"tags": ["fdnd", "sprint-7", "css", "express", "html", "javascript", "liquid", "nodejs"],
+		"tags": ["express", "liquid", "nodejs", "javascript", "html", "css", "fdnd", "sprint-7"],
 		"live": "https://connect-your-tribe-squad-page-yhqq.onrender.com"
 	},
 	{
@@ -173,7 +173,7 @@
 		"title": "AccessDash",
 		"context": "final project · semester 1",
 		"description": "AccessDash, a dashboard where companies test their websites against the WCAG guidelines, built mobile-first from 320 px with an accessible menu that also works without JavaScript. The final project of semester 1: a three-week sprint to show everything I had learned.",
-		"tags": ["fdnd", "sprint-6", "css", "html", "javascript"],
+		"tags": ["javascript", "html", "css", "fdnd", "sprint-6"],
 		"live": "https://vsheo.github.io/the-startup-responsive-interactive-website/"
 	},
 	{
@@ -182,7 +182,7 @@
 		"title": "ui events",
 		"context": "assignment · experiments",
 		"description": "Experiments with UI events: interactions for mouse, keyboard, touch and device motion on a set of elements, built with JavaScript event listeners and CSS. Part of the Fix the flow sprint at FDND.",
-		"tags": ["fdnd", "sprint-5", "css", "html", "javascript"],
+		"tags": ["javascript", "html", "css", "fdnd", "sprint-5"],
 		"live": "https://vsheo.github.io/ui-events/"
 	},
 	{
@@ -191,7 +191,7 @@
 		"title": "Mediahuis sprint 5",
 		"context": "client · Mediahuis",
 		"description": "My fourth sprint on the Mediahuis radio guide for Triple: pick a station and browse its schedule for today and the days around it, with a timeline that moves along as you scroll. Built with JavaScript event listeners that toggle classes, and CSS for layout and animation.",
-		"tags": ["fdnd", "sprint-5", "css", "html", "javascript"],
+		"tags": ["javascript", "html", "css", "fdnd", "sprint-5"],
 		"live": "https://vsheo.github.io/fix-the-flow-interactive-website/"
 	},
 	{
@@ -200,7 +200,7 @@
 		"title": "Mediahuis sprint 4",
 		"context": "client · Mediahuis",
 		"description": "My third sprint on the Mediahuis radio guide for Triple: a site with the schedules of four radio stations in their own house styles, using our shared team stylesheet. I kept the HTML DRY by reusing one week list, timeline and player for every station.",
-		"tags": ["fdnd", "sprint-4", "css", "html"],
+		"tags": ["html", "css", "fdnd", "sprint-4"],
 		"live": "https://vsheo.github.io/look-and-feel-corporate-identity/"
 	},
 	{
@@ -209,7 +209,7 @@
 		"title": "styleguide for Mediahuis sprint 4",
 		"context": "team stylesheet · client · Mediahuis",
 		"description": "A shared team stylesheet from my third sprint on the Mediahuis radio guide for Triple, with the house styles of four radio stations. Everyone used it in their own repo, so we learned to work with one stylesheet and agree on every change through issues.",
-		"tags": ["fdnd", "sprint-4", "css", "html"],
+		"tags": ["html", "css", "fdnd", "sprint-4"],
 		"live": "https://vsheo.github.io/look-and-feel-styleguide/"
 	},
 	{
@@ -218,7 +218,7 @@
 		"title": "Mediahuis sprint 3",
 		"context": "client · Mediahuis",
 		"description": "My second sprint on the Mediahuis radio guide for Triple, and my first own redesign: an overview of all stations built with details elements, a highlight on the show that is on air, and a horizontal scroller on desktop. The goal was a site that meets the WCAG guidelines.",
-		"tags": ["fdnd", "sprint-3", "css", "html"],
+		"tags": ["html", "css", "fdnd", "sprint-3"],
 		"live": "https://vsheo.github.io/all-human-accessible-website/"
 	},
 	{
@@ -227,7 +227,7 @@
 		"title": "Mediahuis sprint 2",
 		"context": "client · Mediahuis",
 		"description": "My first sprint on the Mediahuis radio guide for Triple: a rebuild of the current Radio Veronica site with semantic HTML and CSS, using flexbox and grid. In later sprints I made my own changes to the design.",
-		"tags": ["fdnd", "sprint-2", "css", "html"],
+		"tags": ["html", "css", "fdnd", "sprint-2"],
 		"live": "https://vsheo.github.io/the-client-website/"
 	},
 	{
@@ -236,7 +236,7 @@
 		"title": "Profile card v1.0",
 		"context": "assignment · my first website",
 		"description": "A profile card designed and built with HTML, CSS and JavaScript. The very first website I made at FDND.",
-		"tags": ["fdnd", "sprint-1", "css", "html", "javascript"],
+		"tags": ["javascript", "html", "css", "fdnd", "sprint-1"],
 		"live": "https://vsheo.github.io/your-tribe-profile-card/"
 	}
 ]

@@ -14,6 +14,8 @@
 	// Rows shown before the list is expanded.
 	const visibleCount = 3;
 
+	const tagLimit = 3; // tags shown in a row; the JSON keeps all
+
 	let expanded = $state(false);
 
 	const count = $derived(`${projects.length} ${projects.length === 1 ? 'project' : 'projects'}`);
@@ -32,7 +34,7 @@
 						<h4 class="title">{project.title}</h4>
 						<p class="description">{project.description}</p>
 					</div>
-					<TagList tags={project.tags} />
+					<TagList tags={project.tags} limit={tagLimit} />
 					{#if project.live || project.github}
 						<ul class="links" aria-label="Links">
 							{#if project.live}

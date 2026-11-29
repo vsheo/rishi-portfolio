@@ -69,7 +69,8 @@ All projects live in `src/lib/data/projects.json`, maintained by hand. Each proj
 
 New projects go at the top: the order of the file is the order on the page, newest first.
 
-FDND projects get the tag `fdnd` first, followed by their `sprint-N` tag.
+- **Tag order:** the most specific technique tags come first. `fdnd` and the `sprint-N` tags go at the end.
+- **Limits:** cards show the first 4 tags and archive rows the first 3. The JSON may hold more.
 
 In development, the console warns about every project whose `context` is still `[context]` or repeats one of its tags.
 
