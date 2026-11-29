@@ -7,8 +7,15 @@
 
 	const menuId = 'main-menu';
 
+	// Total upward scroll before a hidden header comes back, so small finger movements do not
+	// make it flicker.
+	const SHOW_AFTER_SCROLL_UP = 16;
+
 	let open = $state(false);
+	let hidden = $state(false);
 	let activeId = $state<string | null>(null);
+	let header = $state<HTMLElement>();
+	let headerHeight = $state(0);
 	let menuButton = $state<HTMLButtonElement>();
 
 	function close(): void {
@@ -30,6 +37,44 @@
 		};
 		desktop.addEventListener('change', onChange);
 		return () => desktop.removeEventListener('change', onChange);
+	});
+
+	// Close the menu on a tap or click outside the header, only while it is open.
+	$effect(() => {
+		if (!open) return;
+		const onPointerDown = (event: PointerEvent): void => {
+			if (event.target instanceof Node && !header?.contains(event.target)) open = false;
+		};
+		document.addEventListener('pointerdown', onPointerDown);
+		return () => document.removeEventListener('pointerdown', onPointerDown);
+	});
+
+	// Hide the header when scrolling down, show it again after a short scroll up.
+	$effect(() => {
+		let lastY = Math.max(window.scrollY, 0);
+		let scrolledUp = 0;
+
+		const onScroll = (): void => {
+			const y = window.scrollY;
+			if (y < 0) return; // iOS overscroll bounce
+
+			const delta = y - lastY;
+			lastY = y;
+
+			if (y < headerHeight) {
+				hidden = false;
+				scrolledUp = 0;
+			} else if (delta > 0) {
+				scrolledUp = 0;
+				if (!open) hidden = true;
+			} else if (delta < 0) {
+				scrolledUp -= delta;
+				if (scrolledUp >= SHOW_AFTER_SCROLL_UP) hidden = false;
+			}
+		};
+
+		window.addEventListener('scroll', onScroll, { passive: true });
+		return () => window.removeEventListener('scroll', onScroll);
 	});
 
 	// Mark the link of the section that crosses a band near the top of the viewport.
@@ -57,7 +102,16 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<header id="top" class="header">
+<!--
+	No id="top" here: #top on a sticky element scrolls only to where it is stuck. Without a
+	matching id, the browser takes #top as the top of the document.
+-->
+<header
+	bind:this={header}
+	bind:offsetHeight={headerHeight}
+	class="header"
+	class:hidden={hidden && !open}
+>
 	<div class="inner">
 		<a class="wordmark" href="#about">~/viresh</a>
 
@@ -99,23 +153,39 @@
 </header>
 
 <style>
+	/* Sticky; slides out while scrolling down unless focus is inside it. */
 	.header {
+		position: sticky;
+		inset-block-start: 0;
+		z-index: 1; /* above the page content, which has no stacking of its own */
 		border-block-end: 1px solid var(--color-border);
+		background: var(--color-bg);
+		transition: transform var(--transition);
+
+		&.hidden:not(:focus-within) {
+			transform: translateY(-100%);
+		}
+
+		/*
+			Cancels the 80px scroll-padding on html for the header's own controls. Without it the
+			browser sees a focused control in the stuck header as out of view and scrolls the page.
+		*/
+		:global(*) {
+			scroll-margin-block-start: -80px;
+		}
 	}
 
 	/*
-		Mobile: bar of 64px (--space-800), the open menu as a second row below it.
+		Mobile: bar of 64px (--space-800); the open menu lies over the page below it (see .nav).
 		The theme button comes after the menu button in the HTML (so on desktop the Tab order
 		is nav links, then theme button) but sits before it visually on mobile. This is
 		deliberate: on mobile almost everyone taps, so the visual order wins there.
 	*/
 	.inner {
 		display: grid;
-		grid-template-areas:
-			'wordmark toggle menu'
-			'nav nav nav';
+		grid-template-areas: 'wordmark toggle menu';
 		grid-template-columns: 1fr auto auto;
-		grid-template-rows: var(--space-800) auto;
+		grid-template-rows: var(--space-800);
 		align-items: center;
 		column-gap: var(--space-150);
 		max-width: 1120px;
@@ -183,14 +253,29 @@
 		}
 	}
 
+	/* Mobile: positioned below the bar, relative to the sticky header. */
 	.nav {
-		grid-area: nav;
+		position: absolute;
+		inset-block-start: 100%;
+		inset-inline: 0;
+
+		@media (width >= 48rem) {
+			position: static;
+			grid-area: nav;
+		}
 	}
 
-	/* Mobile menu: the single row grows from 0fr to 1fr. Hidden links are not focusable or read. */
+	/*
+		Mobile menu: the single row grows from 0fr to 1fr. Hidden links are not focusable or read.
+		Background and bottom line sit here, not on .nav, so they disappear with the closed menu.
+		The padding matches .inner, so the links line up with the wordmark.
+	*/
 	.menu {
 		display: grid;
 		grid-template-rows: 0fr;
+		padding-inline: var(--space-250);
+		border-block-end: 1px solid var(--color-border);
+		background: var(--color-bg);
 		visibility: hidden;
 		transition:
 			grid-template-rows var(--transition),
@@ -201,7 +286,10 @@
 			visibility: visible;
 		}
 
-		/* The wrapper has no effect on desktop: the list is always visible inline. */
+		/*
+			The wrapper has no effect on desktop: the list is always visible inline. display: contents
+			also drops its padding, border and background.
+		*/
 		@media (width >= 48rem) {
 			display: contents;
 			visibility: visible;

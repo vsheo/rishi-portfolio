@@ -46,6 +46,12 @@ select {
 	color: inherit;
 }
 
+/* Document: anchor targets stop below the sticky header. */
+
+html {
+	scroll-padding-block-start: 80px;
+}
+
 /* Body */
 
 body {

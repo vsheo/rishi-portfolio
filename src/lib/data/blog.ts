@@ -5,27 +5,30 @@ export interface Post {
 	href: string; // URL of the post on the blog
 }
 
-// Placeholder until the blog site is live.
-export const blogUrl = 'https://example.com';
+// The learning journal, until the blog site is live.
+export const blogUrl = 'https://vsheo.github.io/i-love-web/';
 
-// Placeholder posts from the mockup, newest first. Replaced by real data later.
+// In the order shown on the page. The posts live on the learning journal until the blog site is live.
 export const posts: Post[] = [
 	{
-		title: 'Corner Shape Experiments',
-		summary: 'Playing with the new CSS corner-shape property: squircles, notches and bevels.',
-		date: '2026-11-18',
-		href: `${blogUrl}/corner-shape-experiments`
+		title: 'Generate a color palette with CSS',
+		summary:
+			'Lighter and darker variants of one color with relative color syntax, with a fallback for older browsers.',
+		date: '2025-11-19',
+		href: 'https://vsheo.github.io/i-love-web/CSS-color-generator/'
 	},
 	{
-		title: 'Custom Prettier Code Formatter',
-		summary: 'Setting up my own Prettier config so every project is formatted the same way.',
-		date: '2026-10-30',
-		href: `${blogUrl}/custom-prettier-code-formatter`
+		title: 'Project Board Workflow',
+		summary:
+			'Setting up a GitHub Projects board with custom fields, issue templates and built-in workflows.',
+		date: '2026-01-28',
+		href: 'https://vsheo.github.io/i-love-web/Project-Board-Workflow/'
 	},
 	{
-		title: 'Generated Color Palette',
-		summary: 'How I generate a whole color palette from one base color.',
-		date: '2026-10-09',
-		href: `${blogUrl}/generated-color-palette`
+		title: 'SvelteKit Remote Functions',
+		summary:
+			'Server-side filtering with form-based remote functions, shared between a filter and a results component.',
+		date: '2026-01-22',
+		href: 'https://vsheo.github.io/i-love-web/Sveltekit-remote-functions/'
 	}
 ];
