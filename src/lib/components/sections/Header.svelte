@@ -1,12 +1,9 @@
 <!--
 	Site header: wordmark, main navigation and theme button.
-	The tab order differs per width (desktop: nav before theme button; mobile: theme button
-	before the menu), so the theme button is rendered twice and only one is shown at a time.
-	The hidden one has display: none and is neither focusable nor read.
 -->
 <script lang="ts">
 	import ThemeToggle from '#lib/components/parts/ThemeToggle.svelte';
-	import { navigation } from '#lib';
+	import { Icon, navigation } from '#lib';
 
 	const menuId = 'main-menu';
 
@@ -64,10 +61,6 @@
 	<div class="inner">
 		<a class="wordmark" href="#about">~/viresh</a>
 
-		<div class="toggle toggle-mobile">
-			<ThemeToggle />
-		</div>
-
 		<button
 			bind:this={menuButton}
 			type="button"
@@ -77,46 +70,29 @@
 			onclick={() => (open = !open)}
 		>
 			{open ? 'close' : 'menu'}
-			<svg
-				xmlns="http://www.w3.org/2000/svg"
-				width="20"
-				height="20"
-				viewBox="0 0 24 24"
-				fill="none"
-				stroke="currentColor"
-				stroke-width="1.5"
-				stroke-linecap="round"
-				stroke-linejoin="round"
-				aria-hidden="true"
-			>
-				{#if open}
-					<path d="M18 6l-12 12" />
-					<path d="M6 6l12 12" />
-				{:else}
-					<path d="M4 8l16 0" />
-					<path d="M4 16l16 0" />
-				{/if}
-			</svg>
+			<Icon name={open ? 'x' : 'menu-2'} size="20px" />
 		</button>
 
 		<nav class="nav" aria-label="Main">
-			<ul id={menuId} class="nav-list" class:open>
-				{#each navigation as item (item.id)}
-					<li>
-						<a
-							class="nav-link"
-							href="#{item.id}"
-							aria-current={activeId === item.id ? 'true' : undefined}
-							onclick={close}
-						>
-							{item.label}
-						</a>
-					</li>
-				{/each}
-			</ul>
+			<div id={menuId} class="menu" class:open>
+				<ul class="nav-list">
+					{#each navigation as item (item.id)}
+						<li>
+							<a
+								class="nav-link"
+								href="#{item.id}"
+								aria-current={activeId === item.id ? 'true' : undefined}
+								onclick={close}
+							>
+								{item.label}
+							</a>
+						</li>
+					{/each}
+				</ul>
+			</div>
 		</nav>
 
-		<div class="toggle toggle-desktop">
+		<div class="toggle">
 			<ThemeToggle />
 		</div>
 	</div>
@@ -127,19 +103,35 @@
 		border-block-end: 1px solid var(--color-border);
 	}
 
-	/* Mobile: bar of 64px (--space-800), the open menu as a second row below it. */
+	/*
+		Mobile: bar of 64px (--space-800), the open menu as a second row below it.
+		The theme button comes after the menu button in the HTML (so on desktop the Tab order
+		is nav links, then theme button) but sits before it visually on mobile. This is
+		deliberate: on mobile almost everyone taps, so the visual order wins there.
+	*/
 	.inner {
 		display: grid;
+		grid-template-areas:
+			'wordmark toggle menu'
+			'nav nav nav';
 		grid-template-columns: 1fr auto auto;
-		grid-template-rows: var(--space-800);
+		grid-template-rows: var(--space-800) auto;
 		align-items: center;
 		column-gap: var(--space-150);
 		max-width: 1120px;
 		margin-inline: auto;
 		padding-inline: var(--space-250);
+
+		@media (width >= 48rem) {
+			grid-template-areas: 'wordmark nav toggle';
+			grid-template-rows: 72px;
+			column-gap: var(--space-350);
+			padding-inline: var(--space-500);
+		}
 	}
 
 	.wordmark {
+		grid-area: wordmark;
 		display: inline-flex;
 		align-items: center;
 		justify-self: start;
@@ -150,25 +142,23 @@
 		font-weight: 700;
 		line-height: var(--line-height-button);
 		text-decoration-line: none;
-	}
 
-	.wordmark:hover {
-		color: var(--color-text);
-		text-decoration-line: underline;
+		&:hover {
+			color: var(--color-text);
+			text-decoration-line: underline;
+		}
 	}
 
 	.toggle {
+		grid-area: toggle;
 		display: flex;
-	}
-
-	.toggle-desktop {
-		display: none;
 	}
 
 	/* Knobs: --_border-color (default --color-border). */
 	.menu-button {
 		--_border-color: var(--color-border);
 
+		grid-area: menu;
 		display: inline-flex;
 		align-items: center;
 		gap: var(--space-100);
@@ -183,27 +173,78 @@
 		line-height: var(--line-height-button);
 		cursor: pointer;
 		transition: border-color var(--transition);
-	}
 
-	.menu-button:hover {
-		--_border-color: var(--color-muted);
+		&:hover {
+			--_border-color: var(--color-muted);
+		}
+
+		@media (width >= 48rem) {
+			display: none;
+		}
 	}
 
 	.nav {
-		grid-column: 1 / -1;
+		grid-area: nav;
 	}
 
+	/* Mobile menu: the single row grows from 0fr to 1fr. Hidden links are not focusable or read. */
+	.menu {
+		display: grid;
+		grid-template-rows: 0fr;
+		visibility: hidden;
+		transition:
+			grid-template-rows var(--transition),
+			visibility var(--transition) allow-discrete;
+
+		&.open {
+			grid-template-rows: 1fr;
+			visibility: visible;
+		}
+
+		/* The wrapper has no effect on desktop: the list is always visible inline. */
+		@media (width >= 48rem) {
+			display: contents;
+			visibility: visible;
+			transition: none;
+		}
+	}
+
+	/*
+		overflow: hidden clips the list while the row grows. The padding with an equal negative
+		margin leaves room for the focus ring of the links without changing the layout.
+	*/
 	.nav-list {
-		display: none;
+		min-height: 0;
+		margin: calc(-1 * var(--space-075));
+		padding: var(--space-075);
+		overflow: hidden;
 		list-style: none;
-	}
 
-	.nav-list.open {
-		display: block;
-	}
+		li {
+			border-block-start: 1px solid var(--color-border);
+		}
 
-	.nav-list li {
-		border-block-start: 1px solid var(--color-border);
+		@media (width >= 48rem) {
+			display: flex;
+			align-items: center;
+			margin: var(--space-0);
+			padding: var(--space-0);
+			overflow: visible;
+
+			li {
+				display: flex;
+				align-items: center;
+				border-block-start: none;
+			}
+
+			li + li::before {
+				content: '·' / '';
+				margin-inline: var(--space-100);
+				color: var(--color-muted);
+				font-family: var(--font-mono);
+				font-size: var(--font-size-small);
+			}
+		}
 	}
 
 	/* Knobs: --_link-color (default --color-muted). */
@@ -219,56 +260,14 @@
 		line-height: var(--line-height-button);
 		text-decoration-line: none;
 		transition: color var(--transition);
-	}
 
-	.nav-link:hover {
-		--_link-color: var(--color-text);
-
-		text-decoration-line: underline;
-	}
-
-	.nav-link[aria-current='true'] {
-		--_link-color: var(--color-accent);
-	}
-
-	@media (width >= 48rem) {
-		.inner {
-			grid-template-rows: 72px;
-			column-gap: var(--space-350);
-			padding-inline: var(--space-500);
+		&:hover {
+			--_link-color: var(--color-text);
+			text-decoration-line: underline;
 		}
 
-		.toggle-mobile,
-		.menu-button {
-			display: none;
-		}
-
-		.toggle-desktop {
-			display: flex;
-		}
-
-		.nav {
-			grid-column: auto;
-		}
-
-		.nav-list,
-		.nav-list.open {
-			display: flex;
-			align-items: center;
-		}
-
-		.nav-list li {
-			display: flex;
-			align-items: center;
-			border-block-start: none;
-		}
-
-		.nav-list li + li::before {
-			content: '·' / '';
-			margin-inline: var(--space-100);
-			color: var(--color-muted);
-			font-family: var(--font-mono);
-			font-size: var(--font-size-small);
+		&[aria-current='true'] {
+			--_link-color: var(--color-accent);
 		}
 	}
 </style>

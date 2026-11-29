@@ -4,6 +4,8 @@
 	first render without JavaScript.
 -->
 <script lang="ts">
+	import { Icon } from '#lib';
+
 	function toggle(): void {
 		const root = document.documentElement;
 		const current =
@@ -13,39 +15,8 @@
 </script>
 
 <button type="button" class="theme-toggle" onclick={toggle}>
-	<svg
-		class="to-dark"
-		xmlns="http://www.w3.org/2000/svg"
-		width="20"
-		height="20"
-		viewBox="0 0 24 24"
-		fill="none"
-		stroke="currentColor"
-		stroke-width="1.5"
-		stroke-linecap="round"
-		stroke-linejoin="round"
-		aria-hidden="true"
-	>
-		<path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454z" />
-	</svg>
-	<svg
-		class="to-light"
-		xmlns="http://www.w3.org/2000/svg"
-		width="20"
-		height="20"
-		viewBox="0 0 24 24"
-		fill="none"
-		stroke="currentColor"
-		stroke-width="1.5"
-		stroke-linecap="round"
-		stroke-linejoin="round"
-		aria-hidden="true"
-	>
-		<path d="M12 12m-4 0a4 4 0 1 0 8 0a4 4 0 1 0 -8 0" />
-		<path
-			d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"
-		/>
-	</svg>
+	<span class="icon to-dark"><Icon name="moon" size="20px" /></span>
+	<span class="icon to-light"><Icon name="sun" size="20px" /></span>
 	<span class="to-dark visually-hidden">Switch to dark theme</span>
 	<span class="to-light visually-hidden">Switch to light theme</span>
 </button>
@@ -72,6 +43,11 @@
 		--_border-color: var(--color-muted);
 	}
 
+	/* Wrapper around each Icon, so the theme rules below can reach it. */
+	.icon {
+		display: flex;
+	}
+
 	/* Light (default): offer dark. */
 	.to-light {
 		display: none;
@@ -84,7 +60,7 @@
 		}
 
 		:global(:root:not([data-theme='light'])) .to-light {
-			display: block;
+			display: flex;
 		}
 	}
 
@@ -93,6 +69,6 @@
 	}
 
 	:global(:root[data-theme='dark']) .to-light {
-		display: block;
+		display: flex;
 	}
 </style>
