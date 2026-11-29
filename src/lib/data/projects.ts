@@ -2,15 +2,14 @@ import data from './projects.json';
 
 /** One project as written in projects.json. */
 export interface ProjectData {
-	id: string; // unique; the repo name for projects from GitHub: 'your-tribe-for-life-profile-card'
-	github?: string; // 'owner/name', e.g. 'vsheo/profile-card'; the sync script fills this project from that repo
+	id: string; // unique, usually the repo name: 'your-tribe-for-life-profile-card'
+	github?: string; // URL of the GitHub repo, shown as the "GitHub repo" button
 	title: string; // Profile card v3.0
-	context?: string; // meta line: 'fdnd year 2', 'client · Mediahuis'
+	context: string; // for whom or why, never a tag: 'client · Triple / Hypersolid', 'personal'
 	badge?: string; // 'v3.0', or 'live' for a site without a version
 	description: string; // one or two sentences
-	tags: string[]; // without '#': ['sveltekit']
+	tags: string[]; // without '#'; FDND projects start with 'fdnd' and a 'sprint-N' tag
 	live?: string; // URL of the live site
-	repo?: string; // URL of the GitHub repo
 	screenshot?: string; // file name in src/lib/assets/screenshots/
 }
 
@@ -46,6 +45,23 @@ const seenIds = new Set<string>();
 for (const { id } of projectData) {
 	if (seenIds.has(id)) throw new Error(`Duplicate project id "${id}" in projects.json.`);
 	seenIds.add(id);
+}
+
+// Context checks while the data is filled in by hand: warn, never throw.
+if (import.meta.env.DEV) {
+	for (const { id, context, tags } of projectData) {
+		if (context === '[context]') {
+			console.warn(`Project "${id}": context is still the "[context]" placeholder.`);
+			continue;
+		}
+		// Tags are slugs; 'sprint-7' also matches 'sprint 7'.
+		const repeated = tags.filter((tag) =>
+			new RegExp(`\\b${tag.replace(/-/g, '[- ]')}\\b`, 'i').test(context)
+		);
+		if (repeated.length > 0) {
+			console.warn(`Project "${id}": context "${context}" repeats tag(s) ${repeated.join(', ')}.`);
+		}
+	}
 }
 
 /** All projects, in the order of projects.json. */

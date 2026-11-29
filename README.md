@@ -55,26 +55,22 @@ You can preview the production build with `npm run preview`.
 
 ## Project data
 
-All project data lives in `src/lib/data/projects.json`; the site reads only that file.
+All projects live in `src/lib/data/projects.json`, maintained by hand. Each project has these fields:
 
-Projects with a `github` field (`owner/name`) can be filled from GitHub:
+- `id`: unique, usually the repo name.
+- `github` (optional): URL of the GitHub repo, shown as the "GitHub repo" button.
+- `title`: the card title.
+- `context`: for whom or why the project was made (`client · Triple / Hypersolid`, `personal · learning journal`). It never repeats a tag.
+- `badge` (optional): a version such as `v3.0`, or `live`.
+- `description`: one or two sentences.
+- `tags`: without `#`.
+- `live` (optional): URL of the live site.
+- `screenshot` (optional): a file name in `src/lib/assets/screenshots/`.
 
-- **From GitHub:** `repo` (repo URL), `live` (the repo's website), `tags` (the repo's topics), `title` (from the repo name, only when missing) and `description` (from the README or the repo description, only when it is empty or a placeholder starting with `[`).
-- **By hand:** `context`, `badge`, `screenshot`, and which projects are featured. A description you rewrote yourself is never overwritten unless you pass `--force-description`.
+New projects go at the top: the order of the file is the order on the page, newest first.
 
-To add a project, add an entry with only an `id` and the repo, then run the sync:
+FDND projects get the tag `fdnd` first, followed by their `sprint-N` tag.
 
-```json
-{ "id": "squad-page", "github": "vsheo/squad-page" }
-```
+In development, the console warns about every project whose `context` is still `[context]` or repeats one of its tags.
 
-```sh
-npm run sync:projects                          # fetch and write projects.json
-npm run sync:projects -- --dry-run             # fetch and report, without writing
-npm run sync:projects -- --force-description   # also replace descriptions written by hand
-npm run sync:projects -- --list vsheo          # list repos that no project links to yet
-```
-
-The report shows where each description came from and what is still missing per project. Review the changes with `git diff` before committing.
-
-A GitHub token is optional. Without one, the public API allows 60 calls per hour (two per project). For more, copy `.env.example` to `.env` and set `GITHUB_TOKEN` to a fine-grained token with read-only access to public repositories.
+The four featured projects are chosen with `featuredIds` in `src/lib/components/sections/Projects.svelte`.

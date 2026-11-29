@@ -30,16 +30,12 @@
 		{/if}
 	</div>
 	<div class="body">
-		{#if project.context || project.badge}
-			<div class="meta-row">
-				{#if project.context}
-					<p class="context">{project.context}</p>
-				{/if}
-				{#if project.badge}
-					<p class="badge">{project.badge}</p>
-				{/if}
-			</div>
-		{/if}
+		<div class="meta-row">
+			<p class="context">{project.context}</p>
+			{#if project.badge}
+				<p class="badge">{project.badge}</p>
+			{/if}
+		</div>
 		<h3 class="title">{project.title}</h3>
 		{#if project.description}
 			<p class="description">{project.description}</p>
@@ -49,14 +45,14 @@
 				<TagList tags={project.tags} />
 			</div>
 		{/if}
-		{#if project.live || project.repo}
+		{#if project.live || project.github}
 			<div class="actions">
 				{#if project.live}
 					<Button href={project.live} label="Live site" hiddenText={project.title} size="compact" />
 				{/if}
-				{#if project.repo}
+				{#if project.github}
 					<Button
-						href={project.repo}
+						href={project.github}
 						variant="hollow"
 						iconStart="brand-github"
 						label="GitHub repo"

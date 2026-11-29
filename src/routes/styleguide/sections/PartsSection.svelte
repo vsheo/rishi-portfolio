@@ -32,7 +32,7 @@
 				'This was my first project in SvelteKit. Here I learned what the different files in the routes folder do and how I can create and export components.',
 			tags: ['sveltekit'],
 			live: 'https://example.com/profile-card',
-			repo: 'https://example.com/profile-card-repo'
+			github: 'https://example.com/profile-card-repo'
 		},
 		{
 			id: 'demo-i-love-web',
@@ -41,7 +41,7 @@
 			badge: 'live',
 			description: 'Where I keep track of my progress and write my blogs.',
 			tags: ['11ty'],
-			repo: 'https://example.com/i-love-web-repo'
+			github: 'https://example.com/i-love-web-repo'
 		}
 	];
 </script>
