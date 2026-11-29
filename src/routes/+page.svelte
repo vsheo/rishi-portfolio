@@ -1,9 +1,10 @@
 <script lang="ts">
-	import { About } from '#lib';
+	import { About, Links } from '#lib';
 </script>
 
 <main id="main">
 	<About />
+	<Links />
 </main>
 
 <style>

@@ -56,7 +56,7 @@
 		column-gap: var(--space-800);
 		padding-block: var(--space-500) var(--space-800);
 
-		@media (width >= 64rem) {
+		@media (width >= 48rem) {
 			padding-block: var(--space-1400) var(--space-1200);
 		}
 	}
