@@ -26,24 +26,49 @@ function getRepos(): string[] {
 	return [...repos];
 }
 
-function request(repo: string, token: string | undefined): Promise<Response> {
+function request(path: string, token: string | undefined): Promise<Response> {
 	const headers: Record<string, string> = {
 		Accept: 'application/vnd.github+json',
 		'X-GitHub-Api-Version': '2022-11-28'
 	};
 	if (token) headers.Authorization = `Bearer ${token}`;
-	return fetch(`https://api.github.com/repos/${repo}/languages`, { headers });
+	console.log(`REQ ${path} token=${token ? 'yes' : 'no'}`);
+	return fetch(`https://api.github.com${path}`, { headers });
+}
+
+/**
+ * The token when GitHub accepts it, undefined when it was rejected (401). /rate_limit does not
+ * count against the limit, so one check here saves a failed request per repo.
+ */
+async function checkToken(token: string | undefined): Promise<string | undefined> {
+	if (!token) return undefined;
+	try {
+		const response = await request('/rate_limit', token);
+		if (response.status !== 401) return token;
+	} catch {
+		return token; // network trouble: let the repo requests report it
+	}
+	console.warn(
+		'Languages: GITHUB_TOKEN was rejected (401: expired or invalid). Falling back to the public API (60 requests an hour). Replace the token in .env and on Netlify.'
+	);
+	return undefined;
 }
 
 /** Bytes per language for one repo, or null when the repo no longer exists. */
 async function fetchRepo(repo: string, token: string | undefined): Promise<LanguageBytes | null> {
 	let response: Response;
 	try {
-		response = await request(repo, token);
+		const path = `/repos/${repo}/languages`;
+		response = await request(path, token);
 		// Some organisations block fine-grained tokens; the public API may still answer.
 		if (response.status === 403 && token) {
 			console.warn(`Languages: ${repo} refused the token (403), retrying without it.`);
-			response = await request(repo, undefined);
+			response = await request(path, undefined);
+		}
+		// The token was revoked after checkToken() accepted it.
+		if (response.status === 401 && token) {
+			console.warn(`Languages: ${repo} rejected the token (401), retrying without it.`);
+			response = await request(path, undefined);
 		}
 	} catch (error) {
 		const reason = error instanceof Error ? error.message : String(error);
@@ -63,7 +88,7 @@ async function fetchRepo(repo: string, token: string | undefined): Promise<Langu
 }
 
 async function fetchStats(): Promise<LanguageStats> {
-	const token = GITHUB_TOKEN;
+	const token = await checkToken(GITHUB_TOKEN);
 	const repos = getRepos();
 	const results = await Promise.all(repos.map((repo) => fetchRepo(repo, token)));
 
