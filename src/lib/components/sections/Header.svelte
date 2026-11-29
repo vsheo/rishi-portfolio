@@ -57,7 +57,7 @@
 
 <svelte:window onkeydown={handleKeydown} />
 
-<header class="header">
+<header id="top" class="header">
 	<div class="inner">
 		<a class="wordmark" href="#about">~/viresh</a>
 

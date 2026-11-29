@@ -42,3 +42,6 @@ export const socialLinks: SocialLink[] = [
 		me: true
 	}
 ];
+
+// Placeholder until the real address is known.
+export const email = 'hello@yourname.dev';

@@ -10,12 +10,7 @@ export default defineConfig({
 				runes: ({ filename }) =>
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
-			adapter: adapter(),
-			prerender: {
-				// The header links to sections that are not built yet (#writing, #contact).
-				// Set back to the default 'fail' once every section exists.
-				handleMissingId: 'warn'
-			}
+			adapter: adapter()
 		})
 	]
 });
