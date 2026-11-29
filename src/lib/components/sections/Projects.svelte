@@ -3,7 +3,7 @@
 	this section picks the featured ones by id.
 -->
 <script lang="ts">
-	import { ProjectCard, SectionTitle, getProjects, projects } from '#lib';
+	import { Archive, ProjectCard, SectionTitle, getProjects, projects } from '#lib';
 
 	// The four projects shown as cards, in this order. Every other project goes to the archive.
 	const featuredIds = [
@@ -14,6 +14,10 @@
 	] as const;
 
 	const featured = getProjects(featuredIds);
+
+	// Everything that is not featured, in the order of projects.json.
+	const featuredSet = new Set<string>(featuredIds);
+	const archive = projects.filter((project) => !featuredSet.has(project.id));
 
 	if (import.meta.env.DEV && featuredIds.length !== 4) {
 		console.warn(`Projects: featuredIds holds ${featuredIds.length} ids; the design expects 4.`);
@@ -29,6 +33,7 @@
 			<li><ProjectCard {project} /></li>
 		{/each}
 	</ul>
+	<Archive projects={archive} />
 </section>
 
 <style>

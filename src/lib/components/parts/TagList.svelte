@@ -19,6 +19,15 @@
 {/if}
 
 <style>
+	/*
+		Knobs, set by the parent and inherited. They are read with a fallback and
+		never declared here, so the parent's value wins.
+
+		knob                default                               used on
+		--_tag-background   --color-surface                       li
+		--_tag-padding      --space-025 --space-100               li
+	*/
+
 	.tags {
 		display: flex;
 		flex-wrap: wrap;
@@ -28,9 +37,9 @@
 	}
 
 	li {
-		padding: var(--space-025) var(--space-100);
+		padding: var(--_tag-padding, var(--space-025) var(--space-100));
 		border-radius: var(--radius-4);
-		background: var(--color-surface);
+		background: var(--_tag-background, var(--color-surface));
 		color: var(--color-accent);
 		font-family: var(--font-mono);
 		font-size: var(--font-size-small);
