@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { About, Languages, Links, Projects } from '#lib';
+	import { About, Languages, Links, Projects, Writing, posts } from '#lib';
 	import type { PageProps } from './$types';
 
 	let { data }: PageProps = $props();
@@ -10,6 +10,7 @@
 	<Links />
 	<Projects />
 	<Languages stats={data.languages} />
+	<Writing {posts} />
 </main>
 
 <style>

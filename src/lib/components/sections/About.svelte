@@ -4,11 +4,9 @@
 	flex-wrap: wrap-reverse puts it on the line above the text when they do not fit side by side.
 -->
 <script lang="ts">
-	import { Button, SectionTitle } from '#lib';
+	import { Button, SectionTitle, blogUrl } from '#lib';
 	import photo360 from '#lib/assets/profile-360.jpg';
 	import photo720 from '#lib/assets/profile-720.jpg';
-
-	const blogUrl = 'https://example.com';
 </script>
 
 <section id="about" class="about" aria-labelledby="about-title">
