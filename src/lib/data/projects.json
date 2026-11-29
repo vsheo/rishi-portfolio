@@ -101,7 +101,7 @@
 		"title": "Milledoni sprint 11",
 		"context": "team project · client · Milledoni",
 		"description": "A new design for Milledoni, a gift site with filters and AI search, built as a working website. In my fourth sprint on it, after working on it individually, our team combined our ideas and learned to work with Git branches, merge conflicts, pull requests and reviews.",
-		"tags": ["express", "liquid", "nodejs", "javascript", "html", "css", "fdnd", "sprint-11"],
+		"tags": ["liquid", "nodejs", "javascript", "express", "html", "css", "fdnd", "sprint-11"],
 		"live": "https://edu.nl/kwq9f"
 	},
 	{
@@ -110,7 +110,7 @@
 		"title": "Milledoni sprint 10",
 		"context": "client · Milledoni",
 		"description": "My third sprint on the Milledoni gift site, improving the user experience of the previous version. New: faster-feeling images (AVIF, lazy loading, no layout shift), a bookmark loader, a header that hides on scroll and a horizontal \"you may also like\" row.",
-		"tags": ["express", "liquid", "nodejs", "javascript", "html", "css", "fdnd", "sprint-10"],
+		"tags": ["nodejs", "javascript", "html", "express", "liquid", "css", "fdnd", "sprint-10"],
 		"live": "https://user-experience-enhanced-website-0mef.onrender.com"
 	},
 	{
@@ -128,7 +128,7 @@
 		"title": "Milledoni sprint 9",
 		"context": "client · Milledoni",
 		"description": "My second sprint on Milledoni: a gift site where you browse gifts, save them to bookmark lists and open a detail page. Built with Express, Liquid partials and data from Directus, with client-side fetch for bookmarking without a reload and loading, empty and success states.",
-		"tags": ["express", "liquid", "nodejs", "javascript", "html", "css", "fdnd", "sprint-9"],
+		"tags": ["html", "css", "express", "liquid", "nodejs", "javascript", "fdnd", "sprint-9"],
 		"live": "https://the-web-is-for-everyone-interactive-7ked.onrender.com/"
 	},
 	{
@@ -137,7 +137,7 @@
 		"title": "Milledoni sprint 8",
 		"context": "client · Milledoni",
 		"description": "My first sprint on Milledoni: a server-side rendered gift site with Node, Express and Liquid, where you browse gifts and open a detail page. Built from the Figma design, with Liquid partials and a grid that adds columns as space allows.",
-		"tags": ["express", "liquid", "nodejs", "javascript", "html", "css", "fdnd", "sprint-8"],
+		"tags": ["javascript", "html", "css", "express", "liquid", "nodejs", "fdnd", "sprint-8"],
 		"live": "https://server-side-rendering-server-side-website-wrba.onrender.com/"
 	},
 	{
@@ -146,7 +146,7 @@
 		"title": "Profile card v2.0",
 		"context": "assignment",
 		"description": "A redesign of my profile card that presents my semester 1 projects, with data from a REST API and CSS animations based on Disney's animation principles. My first project with Node, Express and Liquid.",
-		"tags": ["express", "liquid", "nodejs", "javascript", "html", "css", "fdnd", "sprint-7"],
+		"tags": ["css", "express", "liquid", "nodejs", "javascript", "html", "fdnd", "sprint-7"],
 		"live": "https://connect-your-tribe-profile-card-cwqk.onrender.com"
 	},
 	{
@@ -155,7 +155,7 @@
 		"title": "Squad page v2.1",
 		"context": "team project · our squad",
 		"description": "The team version of our squad page, combining the ideas from our individual versions: floating student circles with likes, eight emoji filters and a chat page that saves messages to a database. Built with Node, Express, Liquid and the Directus API.",
-		"tags": ["express", "liquid", "nodejs", "javascript", "html", "css", "fdnd", "sprint-7"],
+		"tags": ["express", "liquid", "javascript", "nodejs", "html", "css", "fdnd", "sprint-7"],
 		"live": "https://connect-your-tribe-team-squad-page-fwmf.onrender.com/"
 	},
 	{
@@ -164,7 +164,7 @@
 		"title": "Squad page v2.0",
 		"context": "solo version · our squad",
 		"description": "My own version of our squad page, built with Node, Express and Liquid: floating student circles that open into cards, detail pages and filters. Everyone in the group first made their own version; then we brought our ideas together in a team version.",
-		"tags": ["express", "liquid", "nodejs", "javascript", "html", "css", "fdnd", "sprint-7"],
+		"tags": ["express", "liquid", "html", "nodejs", "javascript", "css", "fdnd", "sprint-7"],
 		"live": "https://connect-your-tribe-squad-page-yhqq.onrender.com"
 	},
 	{
@@ -173,7 +173,7 @@
 		"title": "AccessDash",
 		"context": "final project · semester 1",
 		"description": "AccessDash, a dashboard where companies test their websites against the WCAG guidelines, built mobile-first from 320 px with an accessible menu that also works without JavaScript. The final project of semester 1: a three-week sprint to show everything I had learned.",
-		"tags": ["javascript", "html", "css", "fdnd", "sprint-6"],
+		"tags": ["html", "css", "javascript", "fdnd", "sprint-6"],
 		"live": "https://vsheo.github.io/the-startup-responsive-interactive-website/"
 	},
 	{
@@ -182,7 +182,7 @@
 		"title": "ui events",
 		"context": "assignment · experiments",
 		"description": "Experiments with UI events: interactions for mouse, keyboard, touch and device motion on a set of elements, built with JavaScript event listeners and CSS. Part of the Fix the flow sprint at FDND.",
-		"tags": ["javascript", "html", "css", "fdnd", "sprint-5"],
+		"tags": ["css", "javascript", "html", "fdnd", "sprint-5"],
 		"live": "https://vsheo.github.io/ui-events/"
 	},
 	{
@@ -191,7 +191,7 @@
 		"title": "Mediahuis sprint 5",
 		"context": "client · Mediahuis",
 		"description": "My fourth sprint on the Mediahuis radio guide for Triple: pick a station and browse its schedule for today and the days around it, with a timeline that moves along as you scroll. Built with JavaScript event listeners that toggle classes, and CSS for layout and animation.",
-		"tags": ["javascript", "html", "css", "fdnd", "sprint-5"],
+		"tags": ["javascript", "css", "html", "fdnd", "sprint-5"],
 		"live": "https://vsheo.github.io/fix-the-flow-interactive-website/"
 	},
 	{
@@ -209,7 +209,7 @@
 		"title": "styleguide for Mediahuis sprint 4",
 		"context": "team stylesheet · client · Mediahuis",
 		"description": "A shared team stylesheet from my third sprint on the Mediahuis radio guide for Triple, with the house styles of four radio stations. Everyone used it in their own repo, so we learned to work with one stylesheet and agree on every change through issues.",
-		"tags": ["html", "css", "fdnd", "sprint-4"],
+		"tags": ["css", "fdnd", "html", "sprint-4"],
 		"live": "https://vsheo.github.io/look-and-feel-styleguide/"
 	},
 	{
@@ -218,7 +218,7 @@
 		"title": "Mediahuis sprint 3",
 		"context": "client · Mediahuis",
 		"description": "My second sprint on the Mediahuis radio guide for Triple, and my first own redesign: an overview of all stations built with details elements, a highlight on the show that is on air, and a horizontal scroller on desktop. The goal was a site that meets the WCAG guidelines.",
-		"tags": ["html", "css", "fdnd", "sprint-3"],
+		"tags": ["fdnd", "html", "css", "sprint-3"],
 		"live": "https://vsheo.github.io/all-human-accessible-website/"
 	},
 	{
@@ -227,7 +227,7 @@
 		"title": "Mediahuis sprint 2",
 		"context": "client · Mediahuis",
 		"description": "My first sprint on the Mediahuis radio guide for Triple: a rebuild of the current Radio Veronica site with semantic HTML and CSS, using flexbox and grid. In later sprints I made my own changes to the design.",
-		"tags": ["html", "css", "fdnd", "sprint-2"],
+		"tags": ["html", "fdnd", "css", "sprint-2"],
 		"live": "https://vsheo.github.io/the-client-website/"
 	},
 	{
@@ -236,7 +236,7 @@
 		"title": "Profile card v1.0",
 		"context": "assignment · my first website",
 		"description": "A profile card designed and built with HTML, CSS and JavaScript. The very first website I made at FDND.",
-		"tags": ["javascript", "html", "css", "fdnd", "sprint-1"],
+		"tags": ["html", "javascript", "css", "fdnd", "sprint-1"],
 		"live": "https://vsheo.github.io/your-tribe-profile-card/"
 	}
 ]
