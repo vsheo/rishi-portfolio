@@ -1,0 +1,71 @@
+[
+	{
+		"id": "profile-card",
+		"title": "Profile card v3.0",
+		"context": "fdnd year 2",
+		"badge": "v3.0",
+		"description": "This was my first project in SvelteKit. Here I learned what the different files in the routes folder do and how I can create and export components.",
+		"tags": ["sveltekit"],
+		"live": "https://example.com",
+		"repo": "https://example.com"
+	},
+	{
+		"id": "i-love-web",
+		"title": "I Love Web",
+		"context": "personal · learning journal",
+		"badge": "live",
+		"description": "This is the website where I keep track of my progress and where I write my blogs.",
+		"tags": ["11ty"],
+		"live": "https://example.com"
+	},
+	{
+		"id": "proof-of-concept",
+		"title": "Proof of Concept",
+		"context": "client · Triple / Hypersolid",
+		"badge": "v1.0",
+		"description": "Onboarding assignment for the client Triple / Hypersolid. [Add one line on what you built.]",
+		"tags": ["sveltekit", "javascript"],
+		"live": "https://example.com",
+		"repo": "https://example.com"
+	},
+	{
+		"id": "mediahuis-sprint",
+		"title": "Mediahuis sprint",
+		"context": "client · Mediahuis",
+		"badge": "v1.0",
+		"description": "Team sprint for Mediahuis. [Add one line on what you built.]",
+		"tags": ["html", "css", "javascript"],
+		"live": "https://example.com",
+		"repo": "https://example.com"
+	},
+	{
+		"id": "milledoni",
+		"title": "Milledoni",
+		"context": "[context]",
+		"badge": "v1.0",
+		"description": "[placeholder]",
+		"tags": ["sveltekit", "css"],
+		"live": "https://example.com",
+		"repo": "https://example.com"
+	},
+	{
+		"id": "accessdash",
+		"title": "AccessDash",
+		"context": "[context]",
+		"badge": "v1.0",
+		"description": "[placeholder]",
+		"tags": ["html", "a11y"],
+		"live": "https://example.com",
+		"repo": "https://example.com"
+	},
+	{
+		"id": "squad-page",
+		"title": "Squad page",
+		"context": "[context]",
+		"badge": "v1.0",
+		"description": "[placeholder]",
+		"tags": ["html", "css", "nunjucks"],
+		"live": "https://example.com",
+		"repo": "https://example.com"
+	}
+]

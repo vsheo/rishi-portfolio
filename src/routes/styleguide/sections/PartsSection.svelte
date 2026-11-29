@@ -24,6 +24,7 @@
 	/** Demo content only; the real project data comes with the Projects section. */
 	const demoProjects: Project[] = [
 		{
+			id: 'demo-profile-card',
 			title: 'Profile card v3.0',
 			context: 'fdnd year 2',
 			badge: 'v3.0',
@@ -34,6 +35,7 @@
 			repo: 'https://example.com/profile-card-repo'
 		},
 		{
+			id: 'demo-i-love-web',
 			title: 'I Love Web',
 			context: 'personal · learning journal',
 			badge: 'live',
