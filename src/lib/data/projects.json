@@ -1,14 +1,217 @@
 [
 	{
+		"id": "your-tribe-profile-card",
+		"github": "vsheo/your-tribe-profile-card",
+		"title": "Profile card v1.0",
+		"description": "A profile card designed and built with HTML, CSS and JavaScript. The very first website I made at FDND.",
+		"tags": ["sprint-1", "css", "html", "javascript"],
+		"live": "https://vsheo.github.io/your-tribe-profile-card/",
+		"repo": "https://github.com/vsheo/your-tribe-profile-card"
+	},
+	{
+		"id": "the-client-website",
+		"github": "vsheo/the-client-website",
+		"title": "Mediahuis sprint 2",
+		"description": "My first sprint on the Mediahuis radio guide for Triple: a rebuild of the current Radio Veronica site with semantic HTML and CSS, using flexbox and grid. In later sprints I made my own changes to the design.",
+		"tags": ["sprint-2", "css", "html"],
+		"live": "https://vsheo.github.io/the-client-website/",
+		"repo": "https://github.com/vsheo/the-client-website"
+	},
+	{
+		"id": "all-human-accessible-website",
+		"github": "vsheo/all-human-accessible-website",
+		"title": "Mediahuis sprint 3",
+		"description": "My second sprint on the Mediahuis radio guide for Triple, and my first own redesign: an overview of all stations built with details elements, a highlight on the show that is on air, and a horizontal scroller on desktop. The goal was a site that meets the WCAG guidelines.",
+		"tags": ["sprint-3", "css", "html"],
+		"live": "https://vsheo.github.io/all-human-accessible-website/",
+		"repo": "https://github.com/vsheo/all-human-accessible-website"
+	},
+	{
+		"id": "look-and-feel-styleguide",
+		"github": "vsheo/look-and-feel-styleguide",
+		"title": "styleguide for Mediahuis sprint 4",
+		"description": "A shared team stylesheet from my third sprint on the Mediahuis radio guide for Triple, with the house styles of four radio stations. Everyone used it in their own repo, so we learned to work with one stylesheet and agree on every change through issues.",
+		"tags": ["sprint-4", "css", "html"],
+		"live": "https://vsheo.github.io/look-and-feel-styleguide/",
+		"repo": "https://github.com/vsheo/look-and-feel-styleguide"
+	},
+	{
+		"id": "look-and-feel-corporate-identity",
+		"github": "vsheo/look-and-feel-corporate-identity",
+		"title": "Mediahuis sprint 4",
+		"description": "My third sprint on the Mediahuis radio guide for Triple: a site with the schedules of four radio stations in their own house styles, using our shared team stylesheet. I kept the HTML DRY by reusing one week list, timeline and player for every station.",
+		"tags": ["sprint-4", "css", "html"],
+		"live": "https://vsheo.github.io/look-and-feel-corporate-identity/",
+		"repo": "https://github.com/vsheo/look-and-feel-corporate-identity"
+	},
+	{
+		"id": "fix-the-flow-interactive-website",
+		"github": "vsheo/fix-the-flow-interactive-website",
+		"title": "Mediahuis sprint 5",
+		"description": "My fourth sprint on the Mediahuis radio guide for Triple: pick a station and browse its schedule for today and the days around it, with a timeline that moves along as you scroll. Built with JavaScript event listeners that toggle classes, and CSS for layout and animation.",
+		"tags": ["sprint-5", "css", "html", "javascript"],
+		"live": "https://vsheo.github.io/fix-the-flow-interactive-website/",
+		"repo": "https://github.com/vsheo/fix-the-flow-interactive-website"
+	},
+	{
+		"id": "ui-events",
+		"github": "vsheo/ui-events",
+		"title": "ui events",
+		"description": "Experiments with UI events: interactions for mouse, keyboard, touch and device motion on a set of elements, built with JavaScript event listeners and CSS. Part of the Fix the flow sprint at FDND.",
+		"tags": ["sprint-5", "css", "html", "javascript"],
+		"live": "https://vsheo.github.io/ui-events/",
+		"repo": "https://github.com/vsheo/ui-events"
+	},
+	{
+		"id": "the-startup-responsive-interactive-website",
+		"github": "vsheo/the-startup-responsive-interactive-website",
+		"title": "AccessDash",
+		"description": "AccessDash, a dashboard where companies test their websites against the WCAG guidelines, built mobile-first from 320 px with an accessible menu that also works without JavaScript. The final project of semester 1: a three-week sprint to show everything I had learned.",
+		"tags": ["sprint-6", "css", "html", "javascript"],
+		"live": "https://vsheo.github.io/the-startup-responsive-interactive-website/",
+		"repo": "https://github.com/vsheo/the-startup-responsive-interactive-website"
+	},
+	{
+		"id": "connect-your-tribe-squad-page",
+		"github": "vsheo/connect-your-tribe-squad-page",
+		"title": "Squad page v2.0",
+		"description": "My own version of our squad page, built with Node, Express and Liquid: floating student circles that open into cards, detail pages and filters. Everyone in the group first made their own version; then we brought our ideas together in a team version.",
+		"tags": ["sprint-7", "css", "express", "html", "javascript", "liquid", "nodejs"],
+		"live": "https://connect-your-tribe-squad-page-yhqq.onrender.com",
+		"repo": "https://github.com/vsheo/connect-your-tribe-squad-page"
+	},
+	{
+		"id": "connect-your-tribe-team-squad-page",
+		"github": "kimnikitaschijf/connect-your-tribe-team-squad-page",
+		"title": "Squad page v2.1",
+		"description": "The team version of our squad page, combining the ideas from our individual versions: floating student circles with likes, eight emoji filters and a chat page that saves messages to a database. Built with Node, Express, Liquid and the Directus API.",
+		"tags": ["sprint-7", "css", "express", "html", "javascript", "liquid", "nodejs"],
+		"live": "https://connect-your-tribe-team-squad-page-fwmf.onrender.com/",
+		"repo": "https://github.com/kimnikitaschijf/connect-your-tribe-team-squad-page"
+	},
+	{
+		"id": "connect-your-tribe-profile-card",
+		"github": "vsheo/connect-your-tribe-profile-card",
+		"title": "Profile card v2.0",
+		"description": "A redesign of my profile card that presents my semester 1 projects, with data from a REST API and CSS animations based on Disney's animation principles. My first project with Node, Express and Liquid.",
+		"tags": ["sprint-7", "css", "express", "html", "javascript", "liquid", "nodejs"],
+		"live": "https://connect-your-tribe-profile-card-cwqk.onrender.com",
+		"repo": "https://github.com/vsheo/connect-your-tribe-profile-card"
+	},
+	{
+		"id": "server-side-rendering-server-side-website",
+		"github": "vsheo/server-side-rendering-server-side-website",
+		"title": "Milledoni sprint 8",
+		"description": "My first sprint on Milledoni: a server-side rendered gift site with Node, Express and Liquid, where you browse gifts and open a detail page. Built from the Figma design, with Liquid partials and a grid that adds columns as space allows.",
+		"tags": ["sprint-8", "css", "express", "html", "javascript", "liquid", "nodejs"],
+		"live": "https://server-side-rendering-server-side-website-wrba.onrender.com/",
+		"repo": "https://github.com/vsheo/server-side-rendering-server-side-website"
+	},
+	{
+		"id": "the-web-is-for-everyone-interactive-functionality",
+		"github": "vsheo/the-web-is-for-everyone-interactive-functionality",
+		"title": "Milledoni sprint 9",
+		"description": "My second sprint on Milledoni: a gift site where you browse gifts, save them to bookmark lists and open a detail page. Built with Express, Liquid partials and data from Directus, with client-side fetch for bookmarking without a reload and loading, empty and success states.",
+		"tags": ["sprint-9", "css", "express", "html", "javascript", "liquid", "nodejs"],
+		"live": "https://the-web-is-for-everyone-interactive-7ked.onrender.com/",
+		"repo": "https://github.com/vsheo/the-web-is-for-everyone-interactive-functionality"
+	},
+	{
+		"id": "progressive-enhancement",
+		"github": "vsheo/progressive-enhancement",
+		"title": "Progressive enhancement",
+		"description": "An FDND assignment to build components with progressive enhancement: each one first works everywhere with plain HTML, then CSS and JavaScript add styling and animation to make it more pleasant to use.",
+		"tags": ["sprint-9", "sprint-10", "sprint-11", "css", "html", "javascript"],
+		"live": "https://vsheo.github.io/progressive-enhancement/",
+		"repo": "https://github.com/vsheo/progressive-enhancement"
+	},
+	{
+		"id": "user-experience-enhanced-website",
+		"github": "vsheo/user-experience-enhanced-website",
+		"title": "Milledoni sprint 10",
+		"description": "My third sprint on the Milledoni gift site, improving the user experience of the previous version. New: faster-feeling images (AVIF, lazy loading, no layout shift), a bookmark loader, a header that hides on scroll and a horizontal \"you may also like\" row.",
+		"tags": ["sprint-10", "css", "express", "html", "javascript", "liquid", "nodejs"],
+		"live": "https://user-experience-enhanced-website-0mef.onrender.com",
+		"repo": "https://github.com/vsheo/user-experience-enhanced-website"
+	},
+	{
+		"id": "pleasurable-ui",
+		"github": "vsheo/pleasurable-ui",
+		"title": "Milledoni sprint 11",
+		"description": "A new design for Milledoni, a gift site with filters and AI search, built as a working website. In my fourth sprint on it, after working on it individually, our team combined our ideas and learned to work with Git branches, merge conflicts, pull requests and reviews.",
+		"tags": ["sprint-11", "css", "express", "html", "javascript", "liquid", "nodejs"],
+		"live": "https://edu.nl/kwq9f",
+		"repo": "https://github.com/vsheo/pleasurable-ui"
+	},
+	{
+		"id": "proof-of-concept",
+		"github": "vsheo/proof-of-concept",
+		"title": "Proof of Concept",
+		"context": "client · Triple / Hypersolid",
+		"badge": "v1.0",
+		"description": "Onboarding assignment for the client Triple / Hypersolid: a Poké-app where you can browse and search all Pokémon, add them to your caught list with the Poké Ball, and open a detail page with each Pokémon's stats and evolutions.",
+		"tags": ["sprint-12", "css", "express", "html", "javascript", "liquid", "nodejs"],
+		"live": "https://proof-of-concept-rn2l.onrender.com",
+		"repo": "https://github.com/vsheo/proof-of-concept"
+	},
+	{
 		"id": "your-tribe-for-life-profile-card",
 		"github": "vsheo/your-tribe-for-life-profile-card",
 		"title": "Profile card v3.0",
 		"context": "fdnd year 2",
 		"badge": "v3.0",
 		"description": "This was my first project in SvelteKit. Here I learned what the different files in the routes folder do and how I can create and export components.",
-		"tags": ["css", "html", "javascript", "nodejs", "sveltekit"],
+		"tags": ["sprint-13", "css", "html", "javascript", "nodejs", "sveltekit"],
 		"live": "https://glittery-stroopwafel-dfbeb8.netlify.app/",
 		"repo": "https://github.com/vsheo/your-tribe-for-life-profile-card"
+	},
+	{
+		"id": "your-tribe-for-life-squad-page",
+		"github": "vsheo/your-tribe-for-life-squad-page",
+		"title": "Squad page v3.0",
+		"badge": "v3.0",
+		"description": "A site where you can browse the second-year students at FDND, filter them by their traits and preferences, and open a detail page with everything about each student. A team project to get to know SvelteKit, and the people in FDND's second year.",
+		"tags": ["sprint-13", "html", "css", "nunjucks"],
+		"live": "https://delicate-biscotti-ffb26c.netlify.app/",
+		"repo": "https://github.com/vsheo/your-tribe-for-life-squad-page"
+	},
+	{
+		"id": "designing-for-recognition",
+		"github": "fdnd-agency/designingforrecognition",
+		"title": "FDND agency designing for recognition",
+		"description": "A platform for researcher Tessa Steenkamp to showcase her research, redesigned in her existing brand style with SvelteKit: papers with category filters, view transitions and progressive enhancement. I was Scrum Master of the team.",
+		"tags": [
+			"sprint-14",
+			"sprint-15",
+			"sprint-16",
+			"sprint-17",
+			"sprint-18",
+			"css",
+			"html",
+			"javascript",
+			"netlify",
+			"npm",
+			"sveltekit"
+		],
+		"live": "https://designingforrecognition.dev.fdnd.nl/",
+		"repo": "https://github.com/fdnd-agency/designingforrecognition"
+	},
+	{
+		"id": "minor-ad-cs-blok-3",
+		"github": "vsheo/Minor-AD-CS-blok-3",
+		"title": "AD minor sprint 19",
+		"description": "My work from the Associate Degree minor in Cybersecurity, sorted by course: operational technology, networking, risk management and Road to Young Professional. For programming I built a Telegram bot in Python, structured with Atomic Design.",
+		"tags": ["sprint-19", "python", "cybersecurity"],
+		"repo": "https://github.com/vsheo/Minor-AD-CS-blok-3"
+	},
+	{
+		"id": "adconnect",
+		"github": "vsheo/adconnect",
+		"title": "FDND agency adconnect",
+		"description": "A platform for Overlegplatform Associate degrees that shows the value of Associate Degree programs, with a clear structure and an English translation. In the FDND agency team I worked on a large front-end refactor, helped improve accessibility and gave the designers feedback on the design system.",
+		"tags": ["sprint-20", "sveltekit", "javascript", "directus", "headless-cms", "atomic-design"],
+		"live": "https://adconnect.dev.fdnd.nl",
+		"repo": "https://github.com/fdnd-agency/adconnect/tree/dev"
 	},
 	{
 		"id": "i-love-web",
@@ -22,178 +225,12 @@
 		"repo": "https://github.com/vsheo/i-love-web"
 	},
 	{
-		"id": "proof-of-concept",
-		"github": "vsheo/proof-of-concept",
-		"title": "Proof of Concept",
-		"context": "client · Triple / Hypersolid",
-		"badge": "v1.0",
-		"description": "Onboarding assignment for the client Triple / Hypersolid: a Poké-app where you can browse and search all Pokémon, add them to your caught list with the Poké Ball, and open a detail page with each Pokémon's stats and evolutions.",
-		"tags": ["css", "express", "html", "javascript", "liquid", "nodejs"],
-		"live": "https://proof-of-concept-rn2l.onrender.com",
-		"repo": "https://github.com/vsheo/proof-of-concept"
-	},
-	{
-		"id": "your-tribe-for-life-squad-page",
-		"github": "vsheo/your-tribe-for-life-squad-page",
-		"title": "Squad page",
-		"context": "[context]",
-		"badge": "v1.0",
-		"description": "A site where you can browse the second-year students at FDND, filter them by their traits and preferences, and open a detail page with everything about each student. A team project to get to know SvelteKit, and the people in FDND's second year.",
-		"tags": ["html", "css", "nunjucks"],
-		"live": "https://delicate-biscotti-ffb26c.netlify.app/",
-		"repo": "https://github.com/vsheo/your-tribe-for-life-squad-page"
-	},
-	{
-		"id": "adconnect",
-		"github": "vsheo/adconnect",
-		"title": "Adconnect",
-		"description": "A platform for Overlegplatform Associate degrees that shows the value of Associate Degree programs, with a clear structure and an English translation. In the FDND agency team I worked on a large front-end refactor, helped improve accessibility and gave the designers feedback on the design system.",
-		"tags": [],
-		"live": "https://adconnect.dev.fdnd.nl",
-		"repo": "https://github.com/fdnd-agency/adconnect/tree/dev"
-	},
-	{
 		"id": "SvelteKit-Remote-Functions",
 		"github": "vsheo/SvelteKit-Remote-Functions",
-		"title": "SvelteKit Remote Functions",
+		"title": "Remote Functions",
 		"description": "A working example of a form-based remote function in SvelteKit for server-side filtering in components, with a blog post on the data flow and the pitfalls. A repo where I plan to try out more remote functions.",
-		"tags": [],
+		"tags": ["sveltekit", "typescript", "remote-functions", "server-side-filtering"],
 		"live": "https://sveltekit-remote-functions.netlify.app/",
 		"repo": "https://github.com/vsheo/SvelteKit-Remote-Functions"
-	},
-	{
-		"id": "pleasurable-ui",
-		"github": "vsheo/pleasurable-ui",
-		"title": "Pleasurable ui",
-		"description": "A new design for Milledoni, a gift site with filters and AI search, built as a working website. In the fifth sprint, after working on it individually, our team combined our ideas and learned to work with Git branches, merge conflicts, pull requests and reviews.",
-		"tags": ["css", "express", "html", "javascript", "liquid", "nodejs"],
-		"live": "https://edu.nl/kwq9f",
-		"repo": "https://github.com/vsheo/pleasurable-ui"
-	},
-	{
-		"id": "progressive-enhancement",
-		"github": "vsheo/progressive-enhancement",
-		"title": "Progressive enhancement",
-		"description": "An FDND assignment to build components with progressive enhancement: each one first works everywhere with plain HTML, then CSS and JavaScript add styling and animation to make it more pleasant to use.",
-		"tags": ["css", "html", "javascript"],
-		"live": "https://vsheo.github.io/progressive-enhancement/",
-		"repo": "https://github.com/vsheo/progressive-enhancement"
-	},
-	{
-		"id": "user-experience-enhanced-website",
-		"github": "vsheo/user-experience-enhanced-website",
-		"title": "User experience enhanced website",
-		"description": "My fourth sprint on the Milledoni gift site, improving the user experience of the previous version. New: faster-feeling images (AVIF, lazy loading, no layout shift), a bookmark loader, a header that hides on scroll and a horizontal \"you may also like\" row.",
-		"tags": ["css", "express", "html", "javascript", "liquid", "nodejs"],
-		"live": "https://user-experience-enhanced-website-0mef.onrender.com",
-		"repo": "https://github.com/vsheo/user-experience-enhanced-website"
-	},
-	{
-		"id": "the-web-is-for-everyone-interactive-functionality",
-		"github": "vsheo/the-web-is-for-everyone-interactive-functionality",
-		"title": "The web is for everyone interactive functionality",
-		"description": "My third sprint on Milledoni: a gift site where you browse gifts, save them to bookmark lists and open a detail page. Built with Express, Liquid partials and data from Directus, with client-side fetch for bookmarking without a reload and loading, empty and success states.",
-		"tags": ["css", "express", "html", "javascript", "liquid", "nodejs"],
-		"live": "https://the-web-is-for-everyone-interactive-7ked.onrender.com/",
-		"repo": "https://github.com/vsheo/the-web-is-for-everyone-interactive-functionality"
-	},
-	{
-		"id": "connect-your-tribe-squad-page",
-		"github": "vsheo/connect-your-tribe-squad-page",
-		"title": "Connect your tribe squad page",
-		"description": "My own version of our squad page, built with Node, Express and Liquid: floating student circles that open into cards, detail pages and filters. Everyone in the group first made their own version; then we brought our ideas together in a team version.",
-		"tags": ["css", "express", "html", "javascript", "liquid", "nodejs"],
-		"live": "https://connect-your-tribe-squad-page-yhqq.onrender.com",
-		"repo": "https://github.com/vsheo/connect-your-tribe-squad-page"
-	},
-	{
-		"id": "connect-your-tribe-profile-card",
-		"github": "vsheo/connect-your-tribe-profile-card",
-		"title": "Connect your tribe profile card",
-		"description": "A redesign of my profile card that presents my semester 1 projects, with data from a REST API and CSS animations based on Disney's animation principles. My first project with Node, Express and Liquid.",
-		"tags": ["css", "express", "html", "javascript", "liquid", "nodejs"],
-		"live": "https://connect-your-tribe-profile-card-cwqk.onrender.com",
-		"repo": "https://github.com/vsheo/connect-your-tribe-profile-card"
-	},
-	{
-		"id": "server-side-rendering-server-side-website",
-		"github": "vsheo/server-side-rendering-server-side-website",
-		"title": "Server side rendering server side website",
-		"description": "My first sprint on Milledoni: a server-side rendered gift site with Node, Express and Liquid, where you browse gifts and open a detail page. Built from the Figma design, with Liquid partials and a grid that adds columns as space allows.",
-		"tags": ["css", "express", "html", "javascript", "liquid", "nodejs"],
-		"live": "https://server-side-rendering-server-side-website-wrba.onrender.com/",
-		"repo": "https://github.com/vsheo/server-side-rendering-server-side-website"
-	},
-	{
-		"id": "your-tribe-profile-card",
-		"github": "vsheo/your-tribe-profile-card",
-		"title": "Your tribe profile card",
-		"description": "A profile card designed and built with HTML, CSS and JavaScript. The very first website I made at FDND.",
-		"tags": ["css", "html", "javascript"],
-		"live": "https://vsheo.github.io/your-tribe-profile-card/",
-		"repo": "https://github.com/vsheo/your-tribe-profile-card"
-	},
-	{
-		"id": "fix-the-flow-interactive-website",
-		"github": "vsheo/fix-the-flow-interactive-website",
-		"title": "Fix the flow interactive website",
-		"description": "An interactive radio guide for a client: pick a station and browse its schedule for today and the days around it, with a timeline that moves along as you scroll. Built with JavaScript event listeners that toggle classes, and CSS for layout and animation.",
-		"tags": ["css", "html", "javascript"],
-		"live": "https://vsheo.github.io/fix-the-flow-interactive-website/",
-		"repo": "https://github.com/vsheo/fix-the-flow-interactive-website"
-	},
-	{
-		"id": "the-startup-responsive-interactive-website",
-		"github": "vsheo/the-startup-responsive-interactive-website",
-		"title": "The startup responsive interactive website",
-		"description": "AccessDash, a dashboard where companies test their websites against the WCAG guidelines, built mobile-first from 320 px with an accessible menu that also works without JavaScript. The final project of semester 1: a three-week sprint to show everything I had learned.",
-		"tags": ["css", "html", "javascript"],
-		"live": "https://vsheo.github.io/the-startup-responsive-interactive-website/",
-		"repo": "https://github.com/vsheo/the-startup-responsive-interactive-website"
-	},
-	{
-		"id": "look-and-feel-styleguide",
-		"github": "vsheo/look-and-feel-styleguide",
-		"title": "Look and feel styleguide",
-		"description": "A shared team stylesheet for a Mediahuis radio guide by Triple, with the house styles of four radio stations. Everyone used it in their own repo, so we learned to work with one stylesheet and agree on every change through issues.",
-		"tags": ["css"],
-		"live": "https://vsheo.github.io/look-and-feel-styleguide/",
-		"repo": "https://github.com/vsheo/look-and-feel-styleguide"
-	},
-	{
-		"id": "ui-events",
-		"github": "vsheo/ui-events",
-		"title": "Ui events",
-		"description": "Experiments with UI events: interactions for mouse, keyboard, touch and device motion on a set of elements, built with JavaScript event listeners and CSS. Part of the Fix the flow sprint at FDND.",
-		"tags": ["css", "html", "javascript"],
-		"live": "https://vsheo.github.io/ui-events/",
-		"repo": "https://github.com/vsheo/ui-events"
-	},
-	{
-		"id": "look-and-feel-corporate-identity",
-		"github": "vsheo/look-and-feel-corporate-identity",
-		"title": "Look and feel corporate identity",
-		"description": "My third sprint on the Mediahuis radio guide for Triple: a site with the schedules of four radio stations in their own house styles, using our shared team stylesheet. I kept the HTML DRY by reusing one week list, timeline and player for every station.",
-		"tags": ["css", "html"],
-		"live": "https://vsheo.github.io/look-and-feel-corporate-identity/",
-		"repo": "https://github.com/vsheo/look-and-feel-corporate-identity"
-	},
-	{
-		"id": "the-client-website",
-		"github": "vsheo/the-client-website",
-		"title": "The client website",
-		"description": "My first sprint on the Mediahuis radio guide for Triple: a rebuild of the current Radio Veronica site with semantic HTML and CSS, using flexbox and grid. In later sprints I made my own changes to the design.",
-		"tags": ["css", "html"],
-		"live": "https://vsheo.github.io/the-client-website/",
-		"repo": "https://github.com/vsheo/the-client-website"
-	},
-	{
-		"id": "all-human-accessible-website",
-		"github": "vsheo/all-human-accessible-website",
-		"title": "All human accessible website",
-		"description": "My second sprint on the Mediahuis radio guide for Triple, and my first own redesign: an overview of all stations built with details elements, a highlight on the show that is on air, and a horizontal scroller on desktop. The goal was a site that meets the WCAG guidelines.",
-		"tags": ["css", "html"],
-		"live": "https://vsheo.github.io/all-human-accessible-website/",
-		"repo": "https://github.com/vsheo/all-human-accessible-website"
 	}
 ]
