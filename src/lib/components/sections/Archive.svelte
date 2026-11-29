@@ -103,6 +103,13 @@
 	.rows {
 		padding: var(--space-0);
 		list-style: none;
+
+		/* The list defines the columns once; every row shares them through subgrid. */
+		@media (width >= 48rem) {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) max-content max-content;
+			column-gap: var(--space-400);
+		}
 	}
 
 	.row {
@@ -121,9 +128,11 @@
 		}
 
 		@media (width >= 48rem) {
+			--_tags-direction: column;
+
 			display: grid;
-			grid-template-columns: minmax(0, 3fr) minmax(0, 1.4fr) auto;
-			column-gap: var(--space-400);
+			grid-column: 1 / -1;
+			grid-template-columns: subgrid;
 			align-items: start;
 			padding-block: var(--space-300);
 		}
@@ -154,6 +163,10 @@
 		column-gap: var(--space-250);
 		padding: var(--space-0);
 		list-style: none;
+
+		@media (width >= 48rem) {
+			justify-self: end;
+		}
 
 		a {
 			display: inline-flex;

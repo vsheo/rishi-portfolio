@@ -30,10 +30,12 @@
 		knob                default                               used on
 		--_tag-background   --color-surface                       li
 		--_tag-padding      --space-025 --space-100               li
+		--_tags-direction   row                                   .tags (flex-direction)
 	*/
 
 	.tags {
 		display: flex;
+		flex-direction: var(--_tags-direction, row);
 		flex-wrap: wrap;
 		gap: var(--space-100);
 		padding: 0;
@@ -48,6 +50,7 @@
 		font-family: var(--font-mono);
 		font-size: var(--font-size-small);
 		line-height: var(--line-height-tag);
+		white-space: nowrap; /* a tag is a single token */
 
 		&::before {
 			content: '#' / '';
