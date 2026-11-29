@@ -81,7 +81,7 @@
 	.post {
 		display: grid;
 		margin-inline: calc(-1 * var(--space-100));
-		padding: var(--space-250) var(--space-100);
+		padding: var(--space-300) var(--space-100);
 		border-radius: var(--radius-4);
 		color: inherit;
 		text-decoration: none;

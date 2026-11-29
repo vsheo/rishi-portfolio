@@ -119,8 +119,9 @@
 
 		display: flex;
 		flex-direction: column;
-		gap: var(--space-200); /* above the tags and above the links */
-		padding-block: var(--space-250);
+		gap: var(--space-250); /* above the tags and above the links */
+		/* Less at the end: the 44px link hit area already adds space below the link text. */
+		padding-block: var(--space-400) var(--space-300);
 		border-block-end: 1px solid var(--color-border);
 
 		&[hidden] {
@@ -134,13 +135,14 @@
 			grid-column: 1 / -1;
 			grid-template-columns: subgrid;
 			align-items: start;
+			gap: var(--space-200); /* a gap on the subgrid replaces the list's column-gap */
 			padding-block: var(--space-300);
 		}
 	}
 
 	.main {
 		display: grid;
-		gap: var(--space-050);
+		gap: var(--space-100);
 	}
 
 	.title {
