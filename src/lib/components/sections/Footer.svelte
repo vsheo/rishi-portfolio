@@ -11,8 +11,8 @@
 
 <footer id="contact" class="footer" aria-labelledby="contact-title">
 	<div class="inner">
-		<SectionTitle label="contact" title="Let’s work together." id="contact-title" />
-		<p class="invite">Have a project or a question? Send me a message.</p>
+		<SectionTitle label="contact" title="Let’s work together" id="contact-title" />
+		<p class="invite">Do you have a project or a question? Send me a message.</p>
 		<a class="email" href="mailto:{email}">{email}</a>
 		<ul class="social" aria-label="Social links">
 			{#each socialLinks as link (link.href)}

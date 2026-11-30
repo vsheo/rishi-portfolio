@@ -3,7 +3,7 @@
 		"id": "sra-nv",
 		"title": "SRA N.V.",
 		"context": "client · solo project · since September 2026",
-		"description": "A company website for SRA N.V., an accounting firm in Suriname, that I design and build on my own, from the Figma designs to the code. I presented the designs to the management team before building, made the site responsive for mobile, tablet and desktop, and built an admin portal where the client adds its own content to the database.",
+		"description": "A company website for SRA N.V., an accounting firm in Suriname, that I am designing and building on my own, from the Figma designs to the code. I presented the designs to the management team before building, made the site responsive for mobile, tablet and desktop, and built an admin portal where the client adds its own content to the database.",
 		"tags": ["sveltekit", "supabase", "figma"],
 		"live": "https://sranv.netlify.app/",
 		"screenshot": "sranv.avif"
@@ -100,7 +100,7 @@
 	{
 		"id": "proof-of-concept",
 		"github": "https://github.com/vsheo/proof-of-concept",
-		"title": "Proof of Concept",
+		"title": "Triple onboarding assignment",
 		"context": "final project · semester 2",
 		"badge": "v1.0",
 		"description": "Onboarding assignment for the client Triple / Hypersolid: a Poké-app where you can browse and search all Pokémon, add them to your caught list with the Poké Ball, and open a detail page with each Pokémon's stats and evolutions.",
