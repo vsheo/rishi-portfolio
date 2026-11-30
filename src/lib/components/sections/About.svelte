@@ -25,19 +25,18 @@
 		</p>
 		<div class="actions">
 			<Button href="#projects" label="View projects" />
-			<Button href={blogUrl} variant="hollow" label="Read the blog" />
+			<Button href={blogUrl} variant="hollow" label="Read my writing" />
 		</div>
 		<ul class="meta">
 			<li>Graduated: FDND · HvA</li>
 			<li>Amsterdam, NL</li>
-			<li>currently: SvelteKit</li>
 		</ul>
 	</div>
 	<img
 		class="photo"
 		src={photo720}
 		srcset="{photo360} 360w, {photo720} 720w"
-		sizes="(width >= 48rem) min(35vw, 360px), 120px"
+		sizes="(width >= 48rem) min(35vw, 360px), clamp(120px, 50vw, 220px)"
 		width="720"
 		height="900"
 		alt="Viresh smiling, in a checked shirt, in front of a brick building"
@@ -60,7 +59,7 @@
 	}
 
 	/*
-		Mobile: the text fills the line, so the small photo wraps above it.
+		Mobile: the text fills the line, so the photo wraps above it.
 		From 48rem: text and photo side by side; the text takes what the photo leaves.
 	*/
 	.text {
@@ -108,7 +107,11 @@
 
 	.photo {
 		flex: none;
-		width: 120px;
+		/*
+			Half the viewport up to 440px, the widest phones (195px at 390px). At most 220px,
+			below the 240px it gets at 48rem.
+		*/
+		width: clamp(120px, 50vw, 220px);
 		height: auto;
 		aspect-ratio: 4 / 5;
 		object-fit: cover;

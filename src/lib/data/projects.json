@@ -52,7 +52,8 @@
 		"title": "AD minor sprint 19",
 		"context": "minor · Associate Degree coursework",
 		"description": "My work from the Associate Degree minor in Cybersecurity, sorted by course: operational technology, networking, risk management and Road to Young Professional. For programming I built a Telegram bot in Python, structured with Atomic Design.",
-		"tags": ["python", "cybersecurity", "fdnd", "sprint-19"]
+		"tags": ["python", "cybersecurity", "fdnd", "sprint-19"],
+		"hidden": true
 	},
 	{
 		"id": "designing-for-recognition",

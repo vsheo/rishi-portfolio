@@ -66,6 +66,7 @@ All projects live in `src/lib/data/projects.json`, maintained by hand. Each proj
 - `tags`: without `#`.
 - `live` (optional): URL of the live site.
 - `screenshot` (optional): a file name in `src/lib/assets/screenshots/`.
+- `hidden` (optional): `true` keeps a project in the file but off the site.
 
 New projects go at the top: the order of the file is the order on the page, newest first.
 

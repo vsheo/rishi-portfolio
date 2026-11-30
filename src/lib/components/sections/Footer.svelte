@@ -20,7 +20,10 @@
 			{/each}
 		</ul>
 		<div class="bottom">
-			<p>© {year} Vsheo · built with SvelteKit</p>
+			<p>
+				<span class="copyright">©</span>
+				{year} Vsheo · built with SvelteKit · <a href="/styleguide">styleguide</a>
+			</p>
 			<a href="#top">back to top <Icon name="arrow-up" /></a>
 		</div>
 	</div>
@@ -120,5 +123,10 @@
 				color: var(--color-accent-hover);
 			}
 		}
+	}
+
+	/* Space Mono draws © small and high; Space Grotesk draws it at full cap height. */
+	.copyright {
+		font-family: var(--font-sans);
 	}
 </style>

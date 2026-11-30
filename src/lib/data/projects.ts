@@ -11,6 +11,7 @@ export interface ProjectData {
 	tags: string[]; // without '#'; FDND projects start with 'fdnd' and a 'sprint-N' tag
 	live?: string; // URL of the live site
 	screenshot?: string; // file name in src/lib/assets/screenshots/
+	hidden?: boolean; // true keeps the project in the data but off the site
 }
 
 /** One project as the components use it: the screenshot is a resolved URL. */
@@ -64,19 +65,22 @@ if (import.meta.env.DEV) {
 	}
 }
 
-/** All projects, in the order of projects.json. */
-export const projects: Project[] = projectData.map((project) => ({
-	...project,
-	screenshot: resolveScreenshot(project)
-}));
+/** The visible projects, in the order of projects.json. Hidden ones are left out here. */
+export const projects: Project[] = projectData
+	.filter((project) => !project.hidden)
+	.map((project) => ({
+		...project,
+		screenshot: resolveScreenshot(project)
+	}));
 
 const projectsById = new Map(projects.map((project) => [project.id, project]));
 
-/** The projects with these ids, in the order of `ids`. Throws on an unknown id. */
+/** The projects with these ids, in the order of `ids`. Throws on an unknown or hidden id. */
 export function getProjects(ids: readonly string[]): Project[] {
 	return ids.map((id) => {
 		const project = projectsById.get(id);
-		if (!project) throw new Error(`Unknown project id "${id}": it is not in projects.json.`);
+		if (!project)
+			throw new Error(`Unknown project id "${id}": it is not in projects.json or it is hidden.`);
 		return project;
 	});
 }
