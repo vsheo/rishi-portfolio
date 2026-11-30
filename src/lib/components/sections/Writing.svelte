@@ -99,7 +99,7 @@
 		margin-block-end: var(--space-100);
 		color: var(--color-muted);
 		font-family: var(--font-mono);
-		font-size: var(--font-size-small);
+		font-size: var(--font-size-secondary);
 		line-height: var(--line-height-tag);
 
 		@media (width >= 48rem) {
@@ -124,7 +124,7 @@
 		margin-block-start: var(--space-100);
 		overflow: hidden;
 		color: var(--color-muted);
-		font-size: var(--font-size-small);
+		font-size: var(--font-size-secondary);
 		line-height: var(--line-height-lead);
 		-webkit-box-orient: vertical;
 		-webkit-line-clamp: 2;

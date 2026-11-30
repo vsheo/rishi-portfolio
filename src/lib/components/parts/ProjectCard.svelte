@@ -117,7 +117,7 @@
 		background: var(--color-surface);
 		color: var(--color-muted);
 		font-family: var(--font-mono);
-		font-size: var(--font-size-small);
+		font-size: var(--font-size-secondary);
 	}
 
 	.body {
@@ -141,12 +141,12 @@
 	.context,
 	.badge {
 		font-family: var(--font-mono);
-		font-size: var(--font-size-small);
 		line-height: var(--line-height-tag);
 	}
 
 	.context {
 		color: var(--color-muted);
+		font-size: var(--font-size-secondary);
 	}
 
 	/* The auto margin keeps the badge on the right, also without a context. */
@@ -157,6 +157,7 @@
 		border: 1px solid var(--color-accent);
 		border-radius: var(--radius-4);
 		color: var(--color-accent);
+		font-size: var(--font-size-small);
 	}
 
 	.meta-row + .title {
@@ -166,7 +167,7 @@
 	.description {
 		margin-block-start: var(--space-100);
 		color: var(--color-muted);
-		font-size: var(--font-size-small);
+		font-size: var(--font-size-secondary);
 		line-height: var(--line-height-lead);
 	}
 

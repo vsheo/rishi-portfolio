@@ -94,7 +94,7 @@
 		padding: var(--space-0);
 		color: var(--color-muted);
 		font-family: var(--font-mono);
-		font-size: var(--font-size-small);
+		font-size: var(--font-size-secondary);
 		line-height: var(--line-height-label);
 		list-style: none;
 

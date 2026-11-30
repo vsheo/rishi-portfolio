@@ -110,7 +110,7 @@
 		border-block-start: 1px solid var(--color-border);
 		color: var(--color-muted);
 		font-family: var(--font-mono);
-		font-size: var(--font-size-small);
+		font-size: var(--font-size-secondary);
 
 		a {
 			display: inline-flex;

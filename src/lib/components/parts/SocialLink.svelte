@@ -108,7 +108,7 @@
 		min-width: 0;
 		color: var(--color-muted);
 		font-family: var(--font-mono);
-		font-size: var(--font-size-small);
+		font-size: var(--font-size-secondary);
 		line-height: var(--line-height-label);
 		overflow-wrap: anywhere; /* long handles wrap in narrow cards instead of overflowing */
 	}

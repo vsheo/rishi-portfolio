@@ -330,7 +330,7 @@
 				margin-inline: var(--space-100);
 				color: var(--color-muted);
 				font-family: var(--font-mono);
-				font-size: var(--font-size-small);
+				font-size: var(--font-size-secondary);
 			}
 		}
 	}
@@ -344,7 +344,7 @@
 		min-height: 44px;
 		color: var(--_link-color);
 		font-family: var(--font-mono);
-		font-size: var(--font-size-small);
+		font-size: var(--font-size-secondary);
 		line-height: var(--line-height-button);
 		text-decoration-line: none;
 		transition: color var(--transition);

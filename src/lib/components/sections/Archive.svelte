@@ -96,7 +96,7 @@
 	.count {
 		color: var(--color-muted);
 		font-family: var(--font-mono);
-		font-size: var(--font-size-small);
+		font-size: var(--font-size-secondary);
 		line-height: var(--line-height-tag);
 	}
 
@@ -148,7 +148,7 @@
 	.title {
 		color: var(--color-text);
 		font-family: var(--font-sans);
-		font-size: var(--font-size-large);
+		font-size: var(--font-size-blog-title);
 		line-height: var(--line-height-blog-title);
 		font-weight: 500;
 	}
@@ -156,7 +156,7 @@
 	.description {
 		max-width: 40em;
 		color: var(--color-muted);
-		font-size: var(--font-size-small);
+		font-size: var(--font-size-secondary);
 		line-height: var(--line-height-lead);
 	}
 

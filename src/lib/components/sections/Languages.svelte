@@ -181,7 +181,7 @@
 
 	.unit {
 		color: var(--color-muted);
-		font-size: var(--font-size-small);
+		font-size: var(--font-size-secondary);
 	}
 
 	summary {
@@ -218,7 +218,7 @@
 			gap: var(--space-100);
 			color: var(--color-muted);
 			font-family: var(--font-sans);
-			font-size: var(--font-size-small);
+			font-size: var(--font-size-secondary);
 		}
 
 		span {

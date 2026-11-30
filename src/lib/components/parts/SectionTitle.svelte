@@ -36,7 +36,7 @@
 		--_title-color        inherit                .title
 		--_title-gap          --space-100            label → title
 		--_meta-color         --color-muted          .meta
-		--_meta-size          --font-size-small      .meta
+		--_meta-size          --font-size-secondary  .meta
 		--_meta-line-height   --line-height-label    .meta
 		--_meta-gap           --space-200            title → meta
 	*/
@@ -79,7 +79,7 @@
 		margin-block-start: var(--_meta-gap, var(--space-200));
 		color: var(--_meta-color, var(--color-muted));
 		font-family: var(--font-mono);
-		font-size: var(--_meta-size, var(--font-size-small));
+		font-size: var(--_meta-size, var(--font-size-secondary));
 		line-height: var(--_meta-line-height, var(--line-height-label));
 	}
 </style>
