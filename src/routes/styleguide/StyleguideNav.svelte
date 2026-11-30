@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { Icon } from '#lib';
 	import ThemeSwitcher from './ThemeSwitcher.svelte';
 
 	interface Props {
@@ -10,6 +11,8 @@
 </script>
 
 <nav aria-label="Styleguide" bind:clientHeight={height}>
+	<!-- outside the scrolling list, so it stays visible on narrow screens -->
+	<a class="home" href="/"><Icon name="arrow-left" /> home</a>
 	<ul>
 		{#each sections as section (section.id)}
 			<li><a href="#{section.id}">{section.title.toLowerCase()}</a></li>
@@ -66,6 +69,13 @@
 		--_color: var(--color-accent);
 
 		text-decoration-line: underline;
+	}
+
+	.home {
+		flex: none;
+		gap: var(--space-050);
+		padding-inline-end: var(--space-150);
+		border-inline-end: 1px solid var(--color-border);
 	}
 
 	@media (width >= 48rem) {

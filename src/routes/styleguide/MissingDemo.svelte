@@ -1,4 +1,6 @@
 <script lang="ts">
+	import { dev } from '$app/env';
+
 	interface Props {
 		text?: string;
 	}
@@ -6,7 +8,10 @@
 	let { text = 'not grouped yet: add a demo' }: Props = $props();
 </script>
 
-<p class="missing mono">{text}</p>
+<!-- a note for the author, not for visitors -->
+{#if dev}
+	<p class="missing mono">{text}</p>
+{/if}
 
 <style>
 	.missing {

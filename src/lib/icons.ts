@@ -2,6 +2,7 @@
 // The invisible `M0 0h24v24H0z` bounding-box path is left out.
 export const icons = {
 	'arrow-down': ['M12 5l0 14', 'M18 13l-6 6', 'M6 13l6 6'],
+	'arrow-left': ['M5 12l14 0', 'M5 12l6 6', 'M5 12l6 -6'],
 	'arrow-right': ['M5 12l14 0', 'M13 18l6 -6', 'M13 6l6 6'],
 	'arrow-up': ['M12 5l0 14', 'M18 11l-6 -6', 'M6 11l6 -6'],
 	'arrow-up-right': ['M17 7l-10 10', 'M8 7l9 0l0 9'],

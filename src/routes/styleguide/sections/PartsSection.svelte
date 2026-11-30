@@ -1,5 +1,6 @@
 <!-- Shared parts from src/lib/components/parts/, one demo per variant. -->
 <script lang="ts">
+	import { dev } from '$app/env';
 	import Button from '#lib/components/parts/Button.svelte';
 	import Icon from '#lib/components/parts/Icon.svelte';
 	import ProjectCard from '#lib/components/parts/ProjectCard.svelte';
@@ -79,7 +80,7 @@
 <h3>button</h3>
 
 <div class="row">
-	<Button href="#projects" label="View projects" />
+	<Button href="#parts" label="View projects" />
 	<Button href="https://example.com/blog" variant="hollow" label="Read the blog" />
 </div>
 <p class="note">solid + anchor → ↓ · hollow → no arrow</p>
@@ -112,8 +113,8 @@
 <p class="note">button element, aria-expanded="{expanded}"</p>
 
 <div class="row">
-	<Button href="#projects" label="No arrow" iconEnd={false} />
-	<Button href="#projects" variant="hollow" label="Forced arrow" iconEnd="arrow-right" />
+	<Button href="#parts" label="No arrow" iconEnd={false} />
+	<Button href="#parts" variant="hollow" label="Forced arrow" iconEnd="arrow-right" />
 </div>
 <p class="note">overrides: iconEnd={'{'}false{'}'} · iconEnd="arrow-right"</p>
 
@@ -153,13 +154,17 @@
 	switches data-theme on html for this visit; icon and label follow the effective theme
 </p>
 
-<h3>header</h3>
+<!-- Development only: the header's links point at sections that exist only on the home page,
+	so the prerendered styleguide would fail on missing ids. -->
+{#if dev}
+	<h3>header</h3>
 
-<!-- Inert and hidden, so the styleguide gets no second nav and no duplicate tab stops. -->
-<div class="demo-frame" aria-hidden="true" inert>
-	<Header />
-</div>
-<p class="note">menu button and theme button on mobile; inline nav with · from 48rem</p>
+	<!-- Inert and hidden, so the styleguide gets no second nav and no duplicate tab stops. -->
+	<div class="demo-frame" aria-hidden="true" inert>
+		<Header />
+	</div>
+	<p class="note">menu button and theme button on mobile; inline nav with · from 48rem</p>
+{/if}
 
 <style>
 	.knobs {
