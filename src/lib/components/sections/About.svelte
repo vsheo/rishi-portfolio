@@ -19,9 +19,10 @@
 			meta="junior front-end developer"
 		/>
 		<p class="intro">
-			I’m a front-end developer and a graduate of FDND, Amsterdam University of Applied Sciences. I
-			care about semantic HTML, modern CSS and building things that work for everyone. Right now I’m
-			getting deep into SvelteKit.
+			I’m a front-end developer and a graduate of Frontend Design & Development (FDND) at the
+			Amsterdam University of Applied Sciences. To me, well-written semantic HTML is the foundation
+			of every website: it makes a site accessible, robust and easy to build on. From there I add
+			modern CSS to make websites that look good and are pleasant to use for everyone.
 		</p>
 		<div class="actions">
 			<Button href="#projects" label="View projects" />
