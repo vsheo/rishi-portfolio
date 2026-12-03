@@ -1,19 +1,35 @@
 <!--
-	Sets or removes data-theme on <html>. Not stored anywhere, and removed again when the
-	styleguide is left, so it never leaks into the real site.
+	Temporary theme preview: sets or removes data-theme on <html>. Starts on the theme the page
+	had on arrival (the site's choice, if any) and restores it when the styleguide is left, so the
+	preview never leaks into the real site. Never writes to localStorage.
 -->
 <script lang="ts">
 	type Theme = 'system' | 'light' | 'dark';
 
 	const themes: Theme[] = ['system', 'light', 'dark'];
 
-	let theme = $state<Theme>('system');
+	/** The theme <html> had when the styleguide opened; restored on leave. */
+	function arrivalTheme(): Theme {
+		if (typeof document === 'undefined') return 'system';
+		const value = document.documentElement.dataset.theme;
+		return value === 'light' || value === 'dark' ? value : 'system';
+	}
+
+	const initial = arrivalTheme();
+
+	let theme = $state<Theme>(initial);
 
 	$effect(() => {
 		const root = document.documentElement;
-		if (theme !== 'system') root.dataset.theme = theme;
+		if (theme === 'system') delete root.dataset.theme;
+		else root.dataset.theme = theme;
+	});
+
+	$effect(() => {
 		return () => {
-			delete root.dataset.theme;
+			const root = document.documentElement;
+			if (initial === 'system') delete root.dataset.theme;
+			else root.dataset.theme = initial;
 		};
 	});
 </script>

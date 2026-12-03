@@ -1,16 +1,34 @@
 <!--
-	Switches between light and dark for the current visit only; nothing is stored.
+	Switches between light and dark. A choice that differs from the system preference is set as
+	data-theme on <html> and stored in localStorage; choosing the system theme again removes both,
+	so the site follows the system. src/app.html reads the stored value before the first paint.
 	Icon and accessible name follow the effective theme through CSS, so they are right on
 	first render without JavaScript.
 -->
 <script lang="ts">
 	import { Icon } from '#lib';
 
+	type Theme = 'light' | 'dark';
+
+	/** Also read by the inline script in src/app.html. */
+	const STORAGE_KEY = 'theme';
+
 	function toggle(): void {
 		const root = document.documentElement;
-		const current =
-			root.dataset.theme ?? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-		root.dataset.theme = current === 'dark' ? 'light' : 'dark';
+		const system: Theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+		const current = root.dataset.theme ?? system;
+		const next: Theme = current === 'dark' ? 'light' : 'dark';
+
+		if (next === system) delete root.dataset.theme;
+		else root.dataset.theme = next;
+
+		// Storage can be blocked; the toggle still works for this page.
+		try {
+			if (next === system) localStorage.removeItem(STORAGE_KEY);
+			else localStorage.setItem(STORAGE_KEY, next);
+		} catch {
+			// Ignore: nothing to persist to.
+		}
 	}
 </script>
 
